@@ -1,0 +1,2511 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:apo:mes:request:1",
+  "title": "APO MES recovery request",
+  "description": "Structural checks. Runtime validates controlled required fields, source, physical history, scope, permissions and S/C digest binding.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "request_id",
+    "snapshot_id",
+    "snapshot_revision",
+    "expected_snapshot_revision",
+    "planner_actor",
+    "shop_actor",
+    "observation",
+    "conditions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "apo-mes-recovery-request-1"
+    },
+    "request_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,95}$"
+    },
+    "snapshot_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "snapshot_revision": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "expected_snapshot_revision": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "planner_actor": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "shop_actor": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "observation": {
+      "$ref": "#/$defs/Observation"
+    },
+    "conditions": {
+      "$ref": "#/$defs/PlanContract"
+    },
+    "prior_observation": {
+      "$ref": "#/$defs/Observation"
+    },
+    "expected_observation_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "max_dispatches": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16,
+      "default": 16
+    },
+    "max_plan_decisions": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 400,
+      "default": 240
+    }
+  },
+  "$defs": {
+    "Source": {
+      "type": "object",
+      "required": [
+        "kind",
+        "system",
+        "record_id"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "site_fact",
+            "controlled_rule",
+            "synthetic",
+            "unconfirmed"
+          ]
+        },
+        "system": {
+          "type": "string",
+          "minLength": 1
+        },
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "basis": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "work_task_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "RecoveryScenario": {
+      "type": "object",
+      "properties": {
+        "scenario_id": {
+          "type": "string"
+        },
+        "catalog": {
+          "$ref": "#/$defs/Catalog"
+        },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Task"
+          }
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Resource"
+          }
+        },
+        "deliveries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Delivery"
+          }
+        },
+        "initial_events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Event"
+          }
+        },
+        "external_events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Event"
+          }
+        },
+        "outcomes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SimulationOutcome"
+          }
+        },
+        "part_producers": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "initial_assignments": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ],
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "horizon": {
+          "type": "number"
+        },
+        "provenance": {
+          "type": "string"
+        },
+        "base_instance_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "conditional_events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Event"
+          }
+        },
+        "initial_frozen_assemblies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "observation_end": {
+          "type": "number"
+        },
+        "work_estimates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WorkEstimate"
+          }
+        },
+        "route_revisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RouteRevision"
+          }
+        },
+        "_source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "scenario_id",
+        "catalog",
+        "tasks",
+        "resources",
+        "deliveries",
+        "_source"
+      ],
+      "additionalProperties": false
+    },
+    "Catalog": {
+      "type": "object",
+      "properties": {
+        "parts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Part"
+          }
+        },
+        "orders": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Order"
+          }
+        },
+        "assemblies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Assembly"
+          }
+        },
+        "use_rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/UseRule"
+          }
+        },
+        "combination_rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CombinationRule"
+          }
+        },
+        "authorities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Authority"
+          }
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Dependency"
+          }
+        },
+        "provenance": {
+          "type": "string"
+        },
+        "assembly_outputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AssemblyOutput"
+          }
+        },
+        "projection_rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ProjectionRule"
+          }
+        },
+        "evidence_mode": {
+          "type": "string"
+        },
+        "evidence_rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceRule"
+          }
+        },
+        "acceptance_rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AcceptanceRule"
+          }
+        },
+        "hold_flowdown": {
+          "type": "string"
+        },
+        "task_result_rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TaskResultRule"
+          }
+        },
+        "_source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "parts",
+        "orders",
+        "assemblies",
+        "use_rules",
+        "combination_rules",
+        "authorities",
+        "_source"
+      ],
+      "additionalProperties": false
+    },
+    "Part": {
+      "type": "object",
+      "properties": {
+        "part_id": {
+          "type": "string"
+        },
+        "item_id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "batch_id": {
+          "type": "string"
+        },
+        "available_from": {
+          "type": "number"
+        },
+        "provenance": {
+          "type": "string"
+        },
+        "owner_order_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "shared_pool": {
+          "type": "boolean"
+        },
+        "structure_kind": {
+          "type": "string"
+        },
+        "_source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "part_id",
+        "item_id",
+        "version",
+        "_source"
+      ],
+      "additionalProperties": false
+    },
+    "Order": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string"
+        },
+        "configuration_id": {
+          "type": "string"
+        },
+        "due_time": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "priority": {
+          "type": "number"
+        },
+        "allow_reallocation": {
+          "type": "boolean"
+        },
+        "_source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "order_id",
+        "configuration_id",
+        "_source"
+      ],
+      "additionalProperties": false
+    },
+    "Assembly": {
+      "type": "object",
+      "properties": {
+        "assembly_id": {
+          "type": "string"
+        },
+        "order_id": {
+          "type": "string"
+        },
+        "operation_id": {
+          "type": "string"
+        },
+        "slots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Slot"
+          }
+        },
+        "combination_rule_id": {
+          "type": "string"
+        },
+        "_source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "assembly_id",
+        "order_id",
+        "operation_id",
+        "slots",
+        "combination_rule_id",
+        "_source"
+      ],
+      "additionalProperties": false
+    },
+    "Slot": {
+      "type": "object",
+      "properties": {
+        "slot_id": {
+          "type": "string"
+        },
+        "requirement_id": {
+          "type": "string"
+        },
+        "use_rule_id": {
+          "type": "string"
+        },
+        "_source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "slot_id",
+        "requirement_id",
+        "use_rule_id"
+      ],
+      "additionalProperties": false
+    },
+    "UseRule": {
+      "type": "object",
+      "properties": {
+        "rule_id": {
+          "type": "string"
+        },
+        "item_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "configuration_id": {
+          "type": "string"
+        },
+        "requirement_id": {
+          "type": "string"
+        },
+        "permitted_versions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "approved_by": {
+          "type": "string"
+        },
+        "evidence_id": {
+          "type": "string"
+        },
+        "known_at": {
+          "type": "number"
+        },
+        "effective_at": {
+          "type": "number"
+        },
+        "_source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "rule_id",
+        "item_ids",
+        "configuration_id",
+        "requirement_id",
+        "permitted_versions",
+        "approved_by",
+        "evidence_id",
+        "_source"
+      ],
+      "additionalProperties": false
+    },
+    "CombinationRule": {
+      "type": "object",
+      "properties": {
+        "rule_id": {
+          "type": "string"
+        },
+        "configuration_id": {
+          "type": "string"
+        },
+        "operation_id": {
+          "type": "string"
+        },
+        "slot_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "version_combinations": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "approved_by": {
+          "type": "string"
+        },
+        "evidence_id": {
+          "type": "string"
+        },
+        "part_combinations": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "known_at": {
+          "type": "number"
+        },
+        "effective_at": {
+          "type": "number"
+        },
+        "_source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "rule_id",
+        "configuration_id",
+        "operation_id",
+        "slot_ids",
+        "version_combinations",
+        "approved_by",
+        "evidence_id",
+        "_source"
+      ],
+      "additionalProperties": false
+    },
+    "Authority": {
+      "type": "object",
+      "properties": {
+        "actor_id": {
+          "type": "string"
+        },
+        "permissions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "_source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "actor_id",
+        "permissions",
+        "_source"
+      ],
+      "additionalProperties": false
+    },
+    "Scope": {
+      "type": "object",
+      "properties": {
+        "part_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "batch_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "order_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "assembly_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "requirement_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "configuration_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "_source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "Dependency": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        },
+        "relation": {
+          "type": "string"
+        },
+        "_source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "source",
+        "target",
+        "relation",
+        "_source"
+      ],
+      "additionalProperties": false
+    },
+    "AssemblyOutput": {
+      "type": "object",
+      "properties": {
+        "part_id": {
+          "type": "string"
+        },
+        "assembly_id": {
+          "type": "string"
+        },
+        "approved_by": {
+          "type": "string"
+        },
+        "evidence_id": {
+          "type": "string"
+        },
+        "known_at": {
+          "type": "number"
+        },
+        "effective_at": {
+          "type": "number"
+        },
+        "qualification_mode": {
+          "type": "string"
+        },
+        "_source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "part_id",
+        "assembly_id",
+        "approved_by",
+        "evidence_id",
+        "_source"
+      ],
+      "additionalProperties": false
+    },
+    "ProjectionRule": {
+      "type": "object",
+      "properties": {
+        "rule_id": {
+          "type": "string"
+        },
+        "origin_use_rule_id": {
+          "type": "string"
+        },
+        "destination_use_rule_id": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "approved_by": {
+          "type": "string"
+        },
+        "evidence_id": {
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "requirement_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "assembly_context": {
+          "type": "string"
+        },
+        "configuration_context": {
+          "type": "string"
+        },
+        "additional_use_rule_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "known_at": {
+          "type": "number"
+        },
+        "effective_at": {
+          "type": "number"
+        },
+        "_source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "rule_id",
+        "origin_use_rule_id",
+        "destination_use_rule_id",
+        "mode",
+        "approved_by",
+        "evidence_id",
+        "_source"
+      ],
+      "additionalProperties": false
+    },
+    "EvidenceRule": {
+      "type": "object",
+      "properties": {
+        "rule_id": {
+          "type": "string"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "event_kind": {
+          "enum": [
+            "release",
+            "hold",
+            "restore",
+            "rework_approved",
+            "rework_completed",
+            "inspection_passed",
+            "version_effective",
+            "replacement_approved",
+            "assembly_release",
+            "evidence_revoked",
+            "return_to_stock",
+            "final_acceptance",
+            "transfer_approved"
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "permitted_versions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "approved_by": {
+          "type": "string"
+        },
+        "evidence_id": {
+          "type": "string"
+        },
+        "basis": {
+          "type": "string"
+        },
+        "known_at": {
+          "type": "number"
+        },
+        "effective_at": {
+          "type": "number"
+        },
+        "valid_until": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "operation_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "_source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "rule_id",
+        "task_id",
+        "event_kind",
+        "scope",
+        "permitted_versions",
+        "approved_by",
+        "evidence_id",
+        "_source"
+      ],
+      "additionalProperties": false
+    },
+    "AcceptanceRule": {
+      "type": "object",
+      "properties": {
+        "policy_id": {
+          "type": "string"
+        },
+        "requirement_id": {
+          "type": "string"
+        },
+        "order_id": {
+          "type": "string"
+        },
+        "evidence_rule_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "assembly_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "approved_by": {
+          "type": "string"
+        },
+        "evidence_id": {
+          "type": "string"
+        },
+        "known_at": {
+          "type": "number"
+        },
+        "effective_at": {
+          "type": "number"
+        },
+        "valid_until": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "_source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "policy_id",
+        "requirement_id",
+        "order_id",
+        "evidence_rule_ids",
+        "assembly_ids",
+        "approved_by",
+        "evidence_id",
+        "_source"
+      ],
+      "additionalProperties": false
+    },
+    "TaskResultRule": {
+      "type": "object",
+      "properties": {
+        "policy_id": {
+          "type": "string"
+        },
+        "requirement_id": {
+          "type": "string"
+        },
+        "task_id": {
+          "type": "string"
+        },
+        "event_kind": {
+          "enum": [
+            "release",
+            "hold",
+            "restore",
+            "rework_approved",
+            "rework_completed",
+            "inspection_passed",
+            "version_effective",
+            "replacement_approved",
+            "assembly_release",
+            "evidence_revoked",
+            "return_to_stock",
+            "final_acceptance",
+            "transfer_approved"
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "evidence_rule_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "approved_by": {
+          "type": "string"
+        },
+        "evidence_id": {
+          "type": "string"
+        },
+        "known_at": {
+          "type": "number"
+        },
+        "effective_at": {
+          "type": "number"
+        },
+        "valid_until": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "_source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "policy_id",
+        "requirement_id",
+        "task_id",
+        "event_kind",
+        "scope",
+        "evidence_rule_ids",
+        "approved_by",
+        "evidence_id",
+        "_source"
+      ],
+      "additionalProperties": false
+    },
+    "Task": {
+      "type": "object",
+      "properties": {
+        "task_id": {
+          "type": "string"
+        },
+        "operation_id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "production",
+            "rework",
+            "inspection",
+            "assembly",
+            "delivery",
+            "replacement",
+            "restoration",
+            "stock_return",
+            "quality_review"
+          ]
+        },
+        "duration": {
+          "type": "number"
+        },
+        "resource_options": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "predecessors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "order_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "part_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "assembly_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inspection_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "slot_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "replacement_part_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "authorization_event_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "release_time": {
+          "type": "number"
+        },
+        "quality_needs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QualityNeed"
+          }
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "interruption_policy": {
+          "type": "string"
+        },
+        "evidence_rule_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "route_revision_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "required_result_rule_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "required_result_requirement_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "_source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "task_id",
+        "operation_id",
+        "kind",
+        "duration",
+        "resource_options",
+        "_source"
+      ],
+      "additionalProperties": false
+    },
+    "QualityNeed": {
+      "type": "object",
+      "properties": {
+        "part_id": {
+          "type": "string"
+        },
+        "assembly_id": {
+          "type": "string"
+        },
+        "slot_id": {
+          "type": "string"
+        },
+        "_source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "part_id",
+        "assembly_id",
+        "slot_id"
+      ],
+      "additionalProperties": false
+    },
+    "Resource": {
+      "type": "object",
+      "properties": {
+        "resource_id": {
+          "type": "string"
+        },
+        "windows": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "const": "unbounded"
+                  }
+                ]
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "_source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "resource_id",
+        "_source"
+      ],
+      "additionalProperties": false
+    },
+    "Delivery": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string"
+        },
+        "terminal_tasks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "assembly_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "acceptance_event_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "acceptance_requirement_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "_source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "order_id",
+        "terminal_tasks",
+        "_source"
+      ],
+      "additionalProperties": false
+    },
+    "Event": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "release",
+            "hold",
+            "restore",
+            "rework_approved",
+            "rework_completed",
+            "inspection_passed",
+            "version_effective",
+            "replacement_approved",
+            "assembly_release",
+            "evidence_revoked",
+            "return_to_stock",
+            "final_acceptance",
+            "transfer_approved"
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "actor_id": {
+          "type": "string"
+        },
+        "evidence_id": {
+          "type": "string"
+        },
+        "occurred_at": {
+          "type": "number"
+        },
+        "known_at": {
+          "type": "number"
+        },
+        "effective_at": {
+          "type": "number"
+        },
+        "related_event_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "part_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rule_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "permitted_versions": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "approved_route": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "required_inspections": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "inspection_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "replacement_part_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_order_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "destination_order_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid_until": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "work_completed_at": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_rule_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "work_task_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "_source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "event_id",
+        "kind",
+        "scope",
+        "actor_id",
+        "evidence_id",
+        "occurred_at",
+        "known_at",
+        "effective_at",
+        "_source"
+      ],
+      "additionalProperties": false
+    },
+    "SimulationOutcome": {
+      "type": "object",
+      "properties": {
+        "task_id": {
+          "type": "string"
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Event"
+          }
+        },
+        "known_delay": {
+          "type": "number"
+        },
+        "effective_delay": {
+          "type": "number"
+        },
+        "provenance": {
+          "type": "string"
+        },
+        "route_revision_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "_source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "task_id",
+        "_source"
+      ],
+      "additionalProperties": false
+    },
+    "WorkEstimate": {
+      "type": "object",
+      "properties": {
+        "estimate_id": {
+          "type": "string"
+        },
+        "task_id": {
+          "type": "string"
+        },
+        "basis_at": {
+          "type": "number"
+        },
+        "remaining_work": {
+          "type": "number"
+        },
+        "known_at": {
+          "type": "number"
+        },
+        "effective_at": {
+          "type": "number"
+        },
+        "approved_by": {
+          "type": "string"
+        },
+        "evidence_id": {
+          "type": "string"
+        },
+        "basis_mode": {
+          "type": "string"
+        },
+        "_source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "estimate_id",
+        "task_id",
+        "basis_at",
+        "remaining_work",
+        "known_at",
+        "effective_at",
+        "approved_by",
+        "evidence_id",
+        "_source"
+      ],
+      "additionalProperties": false
+    },
+    "RouteRevision": {
+      "type": "object",
+      "properties": {
+        "revision_id": {
+          "type": "string"
+        },
+        "task_id": {
+          "type": "string"
+        },
+        "operation_id": {
+          "type": "string"
+        },
+        "resource_options": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "predecessors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "authorization_event_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inspection_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_rule_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "work_estimate_id": {
+          "type": "string"
+        },
+        "approved_by": {
+          "type": "string"
+        },
+        "evidence_id": {
+          "type": "string"
+        },
+        "known_at": {
+          "type": "number"
+        },
+        "effective_at": {
+          "type": "number"
+        },
+        "_source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "revision_id",
+        "task_id",
+        "operation_id",
+        "resource_options",
+        "predecessors",
+        "authorization_event_id",
+        "inspection_id",
+        "evidence_rule_ids",
+        "work_estimate_id",
+        "approved_by",
+        "evidence_id",
+        "known_at",
+        "effective_at",
+        "_source"
+      ],
+      "additionalProperties": false
+    },
+    "PlanContract": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "string"
+        },
+        "observation_sha256": {
+          "type": "string"
+        },
+        "cases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PlanCase"
+          }
+        },
+        "_source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "schema_version",
+        "observation_sha256",
+        "cases",
+        "_source"
+      ],
+      "additionalProperties": false
+    },
+    "PlanCase": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "type": "string"
+        },
+        "outcomes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SimulationOutcome"
+          }
+        },
+        "notices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Event"
+          }
+        },
+        "notice_work_links": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "work_estimates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WorkEstimate"
+          }
+        },
+        "route_revisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RouteRevision"
+          }
+        },
+        "task_result_rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TaskResultRule"
+          }
+        },
+        "_source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "case_id",
+        "outcomes",
+        "notices",
+        "_source"
+      ],
+      "additionalProperties": false
+    },
+    "TraceMetrics": {
+      "type": "object",
+      "properties": {
+        "order_completion": {
+          "type": "object",
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "order_valid": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "boolean"
+          }
+        },
+        "order_first_completion": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "unfulfilled_orders": {
+          "type": "integer"
+        },
+        "unfinished_required_tasks": {
+          "type": "integer"
+        },
+        "weighted_tardiness": {
+          "type": "number"
+        },
+        "makespan": {
+          "type": "number"
+        },
+        "plan_changes": {
+          "type": "integer"
+        },
+        "quality_pauses": {
+          "type": "integer"
+        },
+        "terminal_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "_source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "order_completion",
+        "order_valid",
+        "order_first_completion",
+        "unfulfilled_orders",
+        "unfinished_required_tasks",
+        "weighted_tardiness",
+        "makespan",
+        "plan_changes",
+        "quality_pauses",
+        "terminal_reason"
+      ],
+      "additionalProperties": false
+    },
+    "WorkSegment": {
+      "type": "object",
+      "properties": {
+        "task_id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "production",
+            "rework",
+            "inspection",
+            "assembly",
+            "delivery",
+            "replacement",
+            "restoration",
+            "stock_return",
+            "quality_review"
+          ]
+        },
+        "start": {
+          "type": "number"
+        },
+        "end": {
+          "type": "number"
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "part_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "assignments": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "end_reason": {
+          "type": "string"
+        },
+        "route_revision_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "_source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "task_id",
+        "kind",
+        "start",
+        "end",
+        "resources",
+        "part_ids",
+        "assignments",
+        "end_reason",
+        "_source"
+      ],
+      "additionalProperties": false
+    },
+    "LedgerRecord": {
+      "type": "object",
+      "properties": {
+        "sequence": {
+          "type": "integer"
+        },
+        "action": {
+          "type": "string"
+        },
+        "at_time": {
+          "type": "number"
+        },
+        "knowledge_time": {
+          "type": "number"
+        },
+        "actor_id": {
+          "type": "string"
+        },
+        "allocations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Allocation"
+          }
+        },
+        "quarantined_parts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "used_permits": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "part_order_bindings": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "_source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "sequence",
+        "action",
+        "at_time",
+        "knowledge_time",
+        "actor_id",
+        "allocations",
+        "quarantined_parts",
+        "used_permits",
+        "part_order_bindings",
+        "_source"
+      ],
+      "additionalProperties": false
+    },
+    "Allocation": {
+      "type": "object",
+      "properties": {
+        "assembly_id": {
+          "type": "string"
+        },
+        "assignments": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "state": {
+          "type": "string"
+        },
+        "frozen": {
+          "type": "boolean"
+        },
+        "replacement_event_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "replaced_at": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "installed_at": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "_source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "assembly_id",
+        "assignments"
+      ],
+      "additionalProperties": false
+    },
+    "WorkSnapshot": {
+      "type": "object",
+      "properties": {
+        "at_time": {
+          "type": "number"
+        },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ObservedTask"
+          }
+        },
+        "_source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "at_time",
+        "tasks",
+        "_source"
+      ],
+      "additionalProperties": false
+    },
+    "ObservedTask": {
+      "type": "object",
+      "properties": {
+        "task_id": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "processing",
+            "paused",
+            "finished"
+          ]
+        },
+        "remaining": {
+          "type": "number"
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "part_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "assignments": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "route_revision_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "_source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "task_id",
+        "status",
+        "remaining",
+        "resources",
+        "part_ids",
+        "assignments",
+        "_source"
+      ],
+      "additionalProperties": false
+    },
+    "Observation": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "mode",
+        "time_basis",
+        "scenario",
+        "history"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "quality-recovery-input-v1"
+        },
+        "mode": {
+          "enum": [
+            "site_history",
+            "synthetic_observation"
+          ]
+        },
+        "time_basis": {
+          "type": "object",
+          "required": [
+            "origin",
+            "unit"
+          ],
+          "properties": {
+            "origin": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "unit": {
+              "enum": [
+                "seconds",
+                "minutes",
+                "hours",
+                "synthetic"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "scenario": {
+          "$ref": "#/$defs/RecoveryScenario"
+        },
+        "history": {
+          "type": "object",
+          "properties": {
+            "metrics": {
+              "$ref": "#/$defs/TraceMetrics"
+            },
+            "evaluation_time": {
+              "type": "number"
+            },
+            "segments": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/WorkSegment"
+              }
+            },
+            "events": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Event"
+              }
+            },
+            "ledger": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/LedgerRecord"
+              }
+            },
+            "steps": {
+              "type": "integer"
+            },
+            "blockers": {
+              "type": "object"
+            },
+            "inference_seconds": {
+              "type": "number"
+            },
+            "work_snapshot": {
+              "$ref": "#/$defs/WorkSnapshot"
+            },
+            "_source": {
+              "$ref": "#/$defs/Source"
+            },
+            "actions": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "const": "dispatch"
+                      },
+                      "at_time": {
+                        "type": "number"
+                      },
+                      "_source": {
+                        "$ref": "#/$defs/Source"
+                      },
+                      "task_id": {
+                        "type": "string"
+                      },
+                      "resources": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "assignments": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      },
+                      "released_reservations": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "at_time",
+                      "_source",
+                      "task_id",
+                      "resources",
+                      "assignments",
+                      "released_reservations"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "const": "completed"
+                      },
+                      "at_time": {
+                        "type": "number"
+                      },
+                      "_source": {
+                        "$ref": "#/$defs/Source"
+                      },
+                      "task_id": {
+                        "type": "string"
+                      },
+                      "emitted_event_ids": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "at_time",
+                      "_source",
+                      "task_id",
+                      "emitted_event_ids"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "const": "pause"
+                      },
+                      "at_time": {
+                        "type": "number"
+                      },
+                      "_source": {
+                        "$ref": "#/$defs/Source"
+                      },
+                      "task_id": {
+                        "type": "string"
+                      },
+                      "trigger_event_id": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "trigger_event_ids": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "marginal_trigger_event_ids": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "trigger_policy_ids": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "at_time",
+                      "_source",
+                      "task_id",
+                      "trigger_event_id",
+                      "trigger_event_ids",
+                      "marginal_trigger_event_ids"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "const": "quality_fact_effective"
+                      },
+                      "at_time": {
+                        "type": "number"
+                      },
+                      "_source": {
+                        "$ref": "#/$defs/Source"
+                      },
+                      "event_id": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "at_time",
+                      "_source",
+                      "event_id"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "const": "transfer_approval_expired"
+                      },
+                      "at_time": {
+                        "type": "number"
+                      },
+                      "_source": {
+                        "$ref": "#/$defs/Source"
+                      },
+                      "event_id": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "at_time",
+                      "_source",
+                      "event_id"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "const": "controlled_policy_boundary"
+                      },
+                      "at_time": {
+                        "type": "number"
+                      },
+                      "_source": {
+                        "$ref": "#/$defs/Source"
+                      },
+                      "policy_id": {
+                        "type": "string"
+                      },
+                      "policy_kind": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "at_time",
+                      "_source",
+                      "policy_id",
+                      "policy_kind"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "const": "work_estimate_applied"
+                      },
+                      "at_time": {
+                        "type": "number"
+                      },
+                      "_source": {
+                        "$ref": "#/$defs/Source"
+                      },
+                      "task_id": {
+                        "type": "string"
+                      },
+                      "estimate_id": {
+                        "type": "string"
+                      },
+                      "previous_remaining": {
+                        "type": "number"
+                      },
+                      "remaining": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "at_time",
+                      "_source",
+                      "task_id",
+                      "estimate_id",
+                      "previous_remaining",
+                      "remaining"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            }
+          },
+          "required": [
+            "metrics",
+            "evaluation_time",
+            "segments",
+            "actions",
+            "events",
+            "ledger",
+            "steps",
+            "_source"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  }
+}

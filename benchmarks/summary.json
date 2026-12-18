@@ -1,0 +1,32 @@
+{
+  "current_five": {
+    "better": 77,
+    "same": 371,
+    "worse": 0,
+    "better_with_some_order_worse": 32
+  },
+  "date_on_five": {
+    "better": 17,
+    "same": 431,
+    "worse": 0,
+    "better_with_some_order_worse": 1
+  },
+  "original": {
+    "better": 160,
+    "same": 285,
+    "worse": 3,
+    "better_with_some_order_worse": 96
+  },
+  "rules_three": {
+    "better": 115,
+    "same": 333,
+    "worse": 0,
+    "better_with_some_order_worse": 46
+  },
+  "union_eight": {
+    "better": 3,
+    "same": 445,
+    "worse": 0,
+    "better_with_some_order_worse": 1
+  }
+}

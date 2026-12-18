@@ -1,0 +1,223 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "APO Quality Recovery MES Adapter",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8765"
+    }
+  ],
+  "paths": {
+    "/v1/validate": {
+      "post": {
+        "operationId": "validate",
+        "summary": "Validate input without neural inference",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./request.schema.json"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Completed calculation including no_complete_policy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./response.schema.json"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Stale snapshot, duplicate id conflict, busy/interrupted run"
+          },
+          "422": {
+            "description": "Input rejected"
+          },
+          "429": {
+            "description": "Planner busy"
+          },
+          "500": {
+            "description": "Runtime failure"
+          }
+        }
+      }
+    },
+    "/v1/analyze": {
+      "post": {
+        "operationId": "analyze",
+        "summary": "Current eligibility, combinations and impact",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./request.schema.json"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Completed calculation including no_complete_policy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./response.schema.json"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Stale snapshot, duplicate id conflict, busy/interrupted run"
+          },
+          "422": {
+            "description": "Input rejected"
+          },
+          "429": {
+            "description": "Planner busy"
+          },
+          "500": {
+            "description": "Runtime failure"
+          }
+        }
+      }
+    },
+    "/v1/plan": {
+      "post": {
+        "operationId": "plan",
+        "summary": "Compute ten candidates and select a complete policy",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./request.schema.json"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Completed calculation including no_complete_policy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./response.schema.json"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Stale snapshot, duplicate id conflict, busy/interrupted run"
+          },
+          "422": {
+            "description": "Input rejected"
+          },
+          "429": {
+            "description": "Planner busy"
+          },
+          "500": {
+            "description": "Runtime failure"
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Liveness",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/model": {
+      "get": {
+        "summary": "Fixed model identity",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/openapi.json": {
+      "get": {
+        "summary": "API description",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/runs/{request_id}/artifacts/{artifact_path}": {
+      "get": {
+        "summary": "Read an audit artifact listed by a completed response",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "artifact_path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Artifact bytes"
+          },
+          "404": {
+            "description": "Not in response manifest"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

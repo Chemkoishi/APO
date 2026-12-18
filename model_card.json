@@ -1,0 +1,67 @@
+{
+  "name": "APO",
+  "full_name": "Assembly-Oriented Production Optimization",
+  "status": "research prototype",
+  "data": "Synthetic training, validation and benchmark scenarios only",
+  "architecture": "active-partition-node-or-type-mean-actor-v85-1",
+  "parameters_per_network": 44321,
+  "distinct_checkpoints": 7,
+  "candidate_order": [
+    "rule-blocking-due",
+    "rule-shortest",
+    "rule-due",
+    "current-full-type-109311",
+    "current-full-type-109337",
+    "date-weight-0--109337",
+    "date-weight-1--109311",
+    "date-weight-1--109337",
+    "joint-half--109311",
+    "joint-half--109337"
+  ],
+  "checkpoints": {
+    "current-full-type-109311": {
+      "seed": 109311,
+      "epoch": 16,
+      "path": "checkpoints/current-full-type-109311.pt",
+      "sha256": "a54c1ec87cc2b2d0577ad5e1cf7639b18920163dd6e111a8cafe564fe49ec5e9"
+    },
+    "current-full-type-109337": {
+      "seed": 109337,
+      "epoch": 16,
+      "path": "checkpoints/current-full-type-109337.pt",
+      "sha256": "1d8f1a08a74b315c594b3a58c8872984b0e9da94e0cd288d13cb2a496fd351e5"
+    },
+    "date-weight-0--109337": {
+      "seed": 109337,
+      "epoch": 48,
+      "path": "checkpoints/date-weight-0--109337.pt",
+      "sha256": "09c4a6f786b94a3de7bacd0eef48443862c9972602968fd31cbdeb9c873f626f"
+    },
+    "date-weight-1--109311": {
+      "seed": 109311,
+      "epoch": 16,
+      "path": "checkpoints/date-weight-1--109311.pt",
+      "sha256": "a7e29342d19096b51a47d67a70d460e0b54ac527e828a3a4cb7b25ec2473cba1"
+    },
+    "date-weight-1--109337": {
+      "seed": 109337,
+      "epoch": 8,
+      "path": "checkpoints/date-weight-1--109337.pt",
+      "sha256": "f55a42cd3a6f5cb7e0269df5fc6e750ff41946de8ec35f38212ac3cfd77abd2c"
+    },
+    "joint-half--109311": {
+      "seed": 109311,
+      "epoch": 40,
+      "path": "checkpoints/joint-half--109311.pt",
+      "sha256": "c7bff8ef33989e0bc7cd71207347fc4f9dd5378fbc64acba21e2d61e8c2398b9"
+    },
+    "joint-half--109337": {
+      "seed": 109337,
+      "epoch": 16,
+      "path": "checkpoints/joint-half--109337.pt",
+      "sha256": "41c968e477b2d9778b46600e8575696b4de2d5653bdaef7e4dd410a61ab33c60"
+    }
+  },
+  "field_acceptance_completed": false,
+  "performs_mes_writes": false
+}

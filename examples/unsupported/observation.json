@@ -1,0 +1,2345 @@
+{
+  "history": {
+    "_source": {
+      "kind": "synthetic",
+      "record_id": "/history",
+      "system": "synthetic-protocol-fixture"
+    },
+    "actions": [
+      {
+        "_source": {
+          "kind": "synthetic",
+          "record_id": "/history/actions/0",
+          "system": "synthetic-protocol-fixture"
+        },
+        "action": "quality_fact_effective",
+        "at_time": 0.0,
+        "event_id": "initial-release-C1"
+      },
+      {
+        "_source": {
+          "kind": "synthetic",
+          "record_id": "/history/actions/1",
+          "system": "synthetic-protocol-fixture"
+        },
+        "action": "quality_fact_effective",
+        "at_time": 0.0,
+        "event_id": "initial-release-C2"
+      },
+      {
+        "_source": {
+          "kind": "synthetic",
+          "record_id": "/history/actions/2",
+          "system": "synthetic-protocol-fixture"
+        },
+        "action": "quality_fact_effective",
+        "at_time": 0.0,
+        "event_id": "initial-release-H1"
+      },
+      {
+        "_source": {
+          "kind": "synthetic",
+          "record_id": "/history/actions/3",
+          "system": "synthetic-protocol-fixture"
+        },
+        "action": "quality_fact_effective",
+        "at_time": 0.0,
+        "event_id": "initial-release-H2"
+      },
+      {
+        "_source": {
+          "kind": "synthetic",
+          "record_id": "/history/actions/4",
+          "system": "synthetic-protocol-fixture"
+        },
+        "action": "quality_fact_effective",
+        "at_time": 0.0,
+        "event_id": "transfer-SUB"
+      },
+      {
+        "_source": {
+          "kind": "synthetic",
+          "record_id": "/history/actions/5",
+          "system": "synthetic-protocol-fixture"
+        },
+        "action": "dispatch",
+        "assignments": {
+          "core": "C1",
+          "housing": "H1"
+        },
+        "at_time": 0.0,
+        "released_reservations": [],
+        "resources": [
+          "SUB-BENCH"
+        ],
+        "task_id": "BUILD-SUB"
+      },
+      {
+        "_source": {
+          "kind": "synthetic",
+          "record_id": "/history/actions/6",
+          "system": "synthetic-protocol-fixture"
+        },
+        "action": "completed",
+        "at_time": 2.0,
+        "emitted_event_ids": [],
+        "task_id": "BUILD-SUB"
+      },
+      {
+        "_source": {
+          "kind": "synthetic",
+          "record_id": "/history/actions/7",
+          "system": "synthetic-protocol-fixture"
+        },
+        "action": "dispatch",
+        "assignments": {},
+        "at_time": 2.0,
+        "released_reservations": [],
+        "resources": [
+          "SOURCE-QA"
+        ],
+        "task_id": "QC-SUB"
+      },
+      {
+        "_source": {
+          "kind": "synthetic",
+          "record_id": "/history/actions/8",
+          "system": "synthetic-protocol-fixture"
+        },
+        "action": "completed",
+        "at_time": 3.0,
+        "emitted_event_ids": [],
+        "task_id": "QC-SUB"
+      },
+      {
+        "_source": {
+          "kind": "synthetic",
+          "record_id": "/history/actions/9",
+          "system": "synthetic-protocol-fixture"
+        },
+        "action": "quality_fact_effective",
+        "at_time": 3.0,
+        "event_id": "release-SUB"
+      },
+      {
+        "_source": {
+          "kind": "synthetic",
+          "record_id": "/history/actions/10",
+          "system": "synthetic-protocol-fixture"
+        },
+        "action": "quality_fact_effective",
+        "at_time": 3.0,
+        "event_id": "SOURCE-FINAL"
+      },
+      {
+        "_source": {
+          "kind": "synthetic",
+          "record_id": "/history/actions/11",
+          "system": "synthetic-protocol-fixture"
+        },
+        "action": "dispatch",
+        "assignments": {
+          "housing": "H2",
+          "module": "SUB"
+        },
+        "at_time": 3.0,
+        "released_reservations": [],
+        "resources": [
+          "TOP-BENCH"
+        ],
+        "task_id": "BUILD-TOP"
+      }
+    ],
+    "blockers": {
+      "at_time": 4,
+      "deliveries": [
+        {
+          "assembly_readiness": {
+            "ASM-2": {
+              "decision": "allowed",
+              "reasons": [
+                {
+                  "code": "SOURCE_ASSEMBLY_INSTALLED",
+                  "evidence_ids": [
+                    "SYNTHETIC-OUTPUT-IDENTITY"
+                  ]
+                },
+                {
+                  "code": "VERSION_PERMITTED",
+                  "evidence_ids": [
+                    "SYNTHETIC-POLICY-CORE"
+                  ]
+                },
+                {
+                  "code": "CURRENT_RELEASE_PRESENT",
+                  "evidence_ids": [
+                    "SYNTHETIC-EVIDENCE-initial-release-C1"
+                  ]
+                },
+                {
+                  "code": "VERSION_PERMITTED",
+                  "evidence_ids": [
+                    "SYNTHETIC-POLICY-HOUSING"
+                  ]
+                },
+                {
+                  "code": "CURRENT_RELEASE_PRESENT",
+                  "evidence_ids": [
+                    "SYNTHETIC-EVIDENCE-initial-release-H1"
+                  ]
+                },
+                {
+                  "code": "COMBINATION_PERMITTED",
+                  "evidence_ids": [
+                    "SYNTHETIC-COMBINATION-POLICY"
+                  ]
+                },
+                {
+                  "code": "NO_REPLACEMENT_RESTORATION_REQUIRED",
+                  "evidence_ids": []
+                },
+                {
+                  "code": "VERSION_PERMITTED",
+                  "evidence_ids": [
+                    "SYNTHETIC-MODULE-USE"
+                  ]
+                },
+                {
+                  "code": "CURRENT_RELEASE_PRESENT",
+                  "evidence_ids": [
+                    "SYNTHETIC-EVIDENCE-release-SUB"
+                  ]
+                },
+                {
+                  "code": "CURRENT_RELEASE_PRESENT",
+                  "evidence_ids": [
+                    "SYNTHETIC-EVIDENCE-initial-release-H2"
+                  ]
+                },
+                {
+                  "code": "COMBINATION_PERMITTED",
+                  "evidence_ids": [
+                    "SYNTHETIC-TOP-PAIR"
+                  ]
+                }
+              ]
+            }
+          },
+          "note": "Current fulfilment lacks required work, valid material/assembly qualification or applicable final acceptance; no global infeasibility claim.",
+          "order_id": "ORDER-2",
+          "permitted_final_acceptance_ids": [],
+          "unfinished_terminal_work": [
+            "QC-TOP"
+          ],
+          "visible_final_acceptance_ids": []
+        }
+      ],
+      "tasks": [
+        {
+          "authorization_visible": true,
+          "current_gate_satisfied": true,
+          "diagnostics_truncated": false,
+          "kind": "assembly",
+          "physical_access": [
+            {
+              "access_allowed": true,
+              "locked_by_task": "BUILD-TOP",
+              "part_id": "C1"
+            },
+            {
+              "access_allowed": true,
+              "locked_by_task": "BUILD-TOP",
+              "part_id": "H1"
+            },
+            {
+              "access_allowed": true,
+              "locked_by_task": "BUILD-TOP",
+              "part_id": "H2"
+            },
+            {
+              "access_allowed": true,
+              "locked_by_task": "BUILD-TOP",
+              "part_id": "SUB"
+            }
+          ],
+          "quality_requirements": [],
+          "rejected_candidate_allocations": [],
+          "release_time": 0,
+          "resource_options": [
+            {
+              "calendar_covers_remaining": true,
+              "occupied": {
+                "TOP-BENCH": "BUILD-TOP"
+              },
+              "resources": [
+                "TOP-BENCH"
+              ]
+            }
+          ],
+          "role_candidates": {
+            "housing": [
+              {
+                "manufactured_and_arrived": true,
+                "owner_order_id": "ORDER-1",
+                "part_id": "H1",
+                "quality": {
+                  "decision": "allowed",
+                  "reasons": [
+                    {
+                      "code": "VERSION_PERMITTED",
+                      "evidence_ids": [
+                        "SYNTHETIC-POLICY-HOUSING"
+                      ]
+                    },
+                    {
+                      "code": "CURRENT_RELEASE_PRESENT",
+                      "evidence_ids": [
+                        "SYNTHETIC-EVIDENCE-initial-release-H1"
+                      ]
+                    }
+                  ]
+                },
+                "quarantined": false,
+                "shared_pool": true
+              },
+              {
+                "manufactured_and_arrived": true,
+                "owner_order_id": "ORDER-2",
+                "part_id": "H2",
+                "quality": {
+                  "decision": "allowed",
+                  "reasons": [
+                    {
+                      "code": "VERSION_PERMITTED",
+                      "evidence_ids": [
+                        "SYNTHETIC-POLICY-HOUSING"
+                      ]
+                    },
+                    {
+                      "code": "CURRENT_RELEASE_PRESENT",
+                      "evidence_ids": [
+                        "SYNTHETIC-EVIDENCE-initial-release-H2"
+                      ]
+                    }
+                  ]
+                },
+                "quarantined": false,
+                "shared_pool": true
+              }
+            ],
+            "module": [
+              {
+                "manufactured_and_arrived": true,
+                "owner_order_id": "ORDER-2",
+                "part_id": "SUB",
+                "quality": {
+                  "decision": "allowed",
+                  "reasons": [
+                    {
+                      "code": "SOURCE_ASSEMBLY_INSTALLED",
+                      "evidence_ids": [
+                        "SYNTHETIC-OUTPUT-IDENTITY"
+                      ]
+                    },
+                    {
+                      "code": "VERSION_PERMITTED",
+                      "evidence_ids": [
+                        "SYNTHETIC-POLICY-CORE"
+                      ]
+                    },
+                    {
+                      "code": "CURRENT_RELEASE_PRESENT",
+                      "evidence_ids": [
+                        "SYNTHETIC-EVIDENCE-initial-release-C1"
+                      ]
+                    },
+                    {
+                      "code": "VERSION_PERMITTED",
+                      "evidence_ids": [
+                        "SYNTHETIC-POLICY-HOUSING"
+                      ]
+                    },
+                    {
+                      "code": "CURRENT_RELEASE_PRESENT",
+                      "evidence_ids": [
+                        "SYNTHETIC-EVIDENCE-initial-release-H1"
+                      ]
+                    },
+                    {
+                      "code": "COMBINATION_PERMITTED",
+                      "evidence_ids": [
+                        "SYNTHETIC-COMBINATION-POLICY"
+                      ]
+                    },
+                    {
+                      "code": "NO_REPLACEMENT_RESTORATION_REQUIRED",
+                      "evidence_ids": []
+                    },
+                    {
+                      "code": "VERSION_PERMITTED",
+                      "evidence_ids": [
+                        "SYNTHETIC-MODULE-USE"
+                      ]
+                    },
+                    {
+                      "code": "CURRENT_RELEASE_PRESENT",
+                      "evidence_ids": [
+                        "SYNTHETIC-EVIDENCE-release-SUB"
+                      ]
+                    }
+                  ]
+                },
+                "quarantined": false,
+                "shared_pool": false
+              }
+            ]
+          },
+          "state": "processing",
+          "task_id": "BUILD-TOP",
+          "unfinished_predecessors": []
+        },
+        {
+          "authorization_visible": true,
+          "current_gate_satisfied": false,
+          "kind": "inspection",
+          "physical_access": [
+            {
+              "access_allowed": false,
+              "locked_by_task": "BUILD-TOP",
+              "part_id": "C1"
+            },
+            {
+              "access_allowed": false,
+              "locked_by_task": "BUILD-TOP",
+              "part_id": "H1"
+            },
+            {
+              "access_allowed": false,
+              "locked_by_task": "BUILD-TOP",
+              "part_id": "H2"
+            },
+            {
+              "access_allowed": false,
+              "locked_by_task": "BUILD-TOP",
+              "part_id": "SUB"
+            }
+          ],
+          "quality_requirements": [],
+          "release_time": 0.0,
+          "resource_options": [
+            {
+              "calendar_covers_remaining": true,
+              "occupied": {},
+              "resources": [
+                "TOP-QA"
+              ]
+            }
+          ],
+          "state": "pending",
+          "task_id": "QC-TOP",
+          "unfinished_predecessors": [
+            "BUILD-TOP"
+          ]
+        }
+      ]
+    },
+    "evaluation_time": 4,
+    "events": [
+      {
+        "_source": {
+          "basis": "prior_record",
+          "kind": "synthetic",
+          "record_id": "/history/events/0",
+          "system": "synthetic-protocol-fixture"
+        },
+        "actor_id": "synthetic-quality",
+        "approved_route": [],
+        "destination_order_id": null,
+        "effective_at": 0,
+        "event_id": "initial-release-C1",
+        "evidence_id": "SYNTHETIC-EVIDENCE-initial-release-C1",
+        "evidence_rule_id": "CAP-initial-release-C1",
+        "inspection_id": null,
+        "kind": "release",
+        "known_at": 0,
+        "occurred_at": 0,
+        "part_version": "A",
+        "permitted_versions": null,
+        "related_event_id": null,
+        "replacement_part_id": null,
+        "required_inspections": [],
+        "rule_id": null,
+        "scope": {
+          "assembly_ids": [],
+          "batch_ids": [],
+          "configuration_ids": [],
+          "order_ids": [],
+          "part_ids": [
+            "C1"
+          ],
+          "requirement_ids": [
+            "REQ-CORE"
+          ]
+        },
+        "source_order_id": null,
+        "valid_until": null,
+        "work_completed_at": null,
+        "work_task_id": null
+      },
+      {
+        "_source": {
+          "basis": "prior_record",
+          "kind": "synthetic",
+          "record_id": "/history/events/1",
+          "system": "synthetic-protocol-fixture"
+        },
+        "actor_id": "synthetic-quality",
+        "approved_route": [],
+        "destination_order_id": null,
+        "effective_at": 0,
+        "event_id": "initial-release-C2",
+        "evidence_id": "SYNTHETIC-EVIDENCE-initial-release-C2",
+        "evidence_rule_id": "CAP-initial-release-C2",
+        "inspection_id": null,
+        "kind": "release",
+        "known_at": 0,
+        "occurred_at": 0,
+        "part_version": "A",
+        "permitted_versions": null,
+        "related_event_id": null,
+        "replacement_part_id": null,
+        "required_inspections": [],
+        "rule_id": null,
+        "scope": {
+          "assembly_ids": [],
+          "batch_ids": [],
+          "configuration_ids": [],
+          "order_ids": [],
+          "part_ids": [
+            "C2"
+          ],
+          "requirement_ids": [
+            "REQ-CORE"
+          ]
+        },
+        "source_order_id": null,
+        "valid_until": null,
+        "work_completed_at": null,
+        "work_task_id": null
+      },
+      {
+        "_source": {
+          "basis": "prior_record",
+          "kind": "synthetic",
+          "record_id": "/history/events/2",
+          "system": "synthetic-protocol-fixture"
+        },
+        "actor_id": "synthetic-quality",
+        "approved_route": [],
+        "destination_order_id": null,
+        "effective_at": 0,
+        "event_id": "initial-release-H1",
+        "evidence_id": "SYNTHETIC-EVIDENCE-initial-release-H1",
+        "evidence_rule_id": "CAP-initial-release-H1",
+        "inspection_id": null,
+        "kind": "release",
+        "known_at": 0,
+        "occurred_at": 0,
+        "part_version": "A",
+        "permitted_versions": null,
+        "related_event_id": null,
+        "replacement_part_id": null,
+        "required_inspections": [],
+        "rule_id": null,
+        "scope": {
+          "assembly_ids": [],
+          "batch_ids": [],
+          "configuration_ids": [],
+          "order_ids": [],
+          "part_ids": [
+            "H1"
+          ],
+          "requirement_ids": [
+            "REQ-HOUSING"
+          ]
+        },
+        "source_order_id": null,
+        "valid_until": null,
+        "work_completed_at": null,
+        "work_task_id": null
+      },
+      {
+        "_source": {
+          "basis": "prior_record",
+          "kind": "synthetic",
+          "record_id": "/history/events/3",
+          "system": "synthetic-protocol-fixture"
+        },
+        "actor_id": "synthetic-quality",
+        "approved_route": [],
+        "destination_order_id": null,
+        "effective_at": 0,
+        "event_id": "initial-release-H2",
+        "evidence_id": "SYNTHETIC-EVIDENCE-initial-release-H2",
+        "evidence_rule_id": "CAP-initial-release-H2",
+        "inspection_id": null,
+        "kind": "release",
+        "known_at": 0,
+        "occurred_at": 0,
+        "part_version": "A",
+        "permitted_versions": null,
+        "related_event_id": null,
+        "replacement_part_id": null,
+        "required_inspections": [],
+        "rule_id": null,
+        "scope": {
+          "assembly_ids": [],
+          "batch_ids": [],
+          "configuration_ids": [],
+          "order_ids": [],
+          "part_ids": [
+            "H2"
+          ],
+          "requirement_ids": [
+            "REQ-HOUSING"
+          ]
+        },
+        "source_order_id": null,
+        "valid_until": null,
+        "work_completed_at": null,
+        "work_task_id": null
+      },
+      {
+        "_source": {
+          "basis": "decision",
+          "kind": "synthetic",
+          "record_id": "/history/events/4",
+          "system": "synthetic-protocol-fixture"
+        },
+        "actor_id": "synthetic-plan-approver",
+        "approved_route": [],
+        "destination_order_id": "ORDER-2",
+        "effective_at": 0,
+        "event_id": "transfer-SUB",
+        "evidence_id": "SYNTHETIC-EVIDENCE-transfer-SUB",
+        "evidence_rule_id": null,
+        "inspection_id": null,
+        "kind": "transfer_approved",
+        "known_at": 0,
+        "occurred_at": 0,
+        "part_version": null,
+        "permitted_versions": [
+          "A"
+        ],
+        "related_event_id": null,
+        "replacement_part_id": null,
+        "required_inspections": [],
+        "rule_id": "USE-MODULE",
+        "scope": {
+          "assembly_ids": [],
+          "batch_ids": [],
+          "configuration_ids": [
+            "CONFIG-1"
+          ],
+          "order_ids": [
+            "ORDER-2",
+            "ORDER-1"
+          ],
+          "part_ids": [
+            "SUB"
+          ],
+          "requirement_ids": [
+            "REQ-MODULE"
+          ]
+        },
+        "source_order_id": "ORDER-1",
+        "valid_until": null,
+        "work_completed_at": null,
+        "work_task_id": null
+      },
+      {
+        "_source": {
+          "basis": "recorded_task",
+          "kind": "synthetic",
+          "record_id": "/history/events/5",
+          "system": "synthetic-protocol-fixture",
+          "work_task_id": "QC-SUB"
+        },
+        "actor_id": "synthetic-quality",
+        "approved_route": [],
+        "destination_order_id": null,
+        "effective_at": 3.0,
+        "event_id": "release-SUB",
+        "evidence_id": "SYNTHETIC-EVIDENCE-release-SUB",
+        "evidence_rule_id": "CAP-release-SUB",
+        "inspection_id": null,
+        "kind": "release",
+        "known_at": 3.0,
+        "occurred_at": 3.0,
+        "part_version": "A",
+        "permitted_versions": null,
+        "related_event_id": null,
+        "replacement_part_id": null,
+        "required_inspections": [],
+        "rule_id": null,
+        "scope": {
+          "assembly_ids": [],
+          "batch_ids": [],
+          "configuration_ids": [],
+          "order_ids": [],
+          "part_ids": [
+            "SUB"
+          ],
+          "requirement_ids": [
+            "REQ-MODULE"
+          ]
+        },
+        "source_order_id": null,
+        "valid_until": null,
+        "work_completed_at": 3.0,
+        "work_task_id": "QC-SUB"
+      },
+      {
+        "_source": {
+          "basis": "recorded_task",
+          "kind": "synthetic",
+          "record_id": "/history/events/6",
+          "system": "synthetic-protocol-fixture",
+          "work_task_id": "QC-SUB"
+        },
+        "actor_id": "synthetic-quality",
+        "approved_route": [],
+        "destination_order_id": null,
+        "effective_at": 3.0,
+        "event_id": "SOURCE-FINAL",
+        "evidence_id": "SYNTHETIC-EVIDENCE-SOURCE-FINAL",
+        "evidence_rule_id": "CAP-SOURCE-FINAL",
+        "inspection_id": null,
+        "kind": "final_acceptance",
+        "known_at": 3.0,
+        "occurred_at": 3.0,
+        "part_version": null,
+        "permitted_versions": null,
+        "related_event_id": null,
+        "replacement_part_id": null,
+        "required_inspections": [],
+        "rule_id": null,
+        "scope": {
+          "assembly_ids": [
+            "ASM-1"
+          ],
+          "batch_ids": [],
+          "configuration_ids": [],
+          "order_ids": [],
+          "part_ids": [],
+          "requirement_ids": []
+        },
+        "source_order_id": null,
+        "valid_until": null,
+        "work_completed_at": 3.0,
+        "work_task_id": "QC-SUB"
+      }
+    ],
+    "ledger": [
+      {
+        "_source": {
+          "kind": "synthetic",
+          "record_id": "/history/ledger/0",
+          "system": "synthetic-protocol-fixture"
+        },
+        "action": "allocate",
+        "actor_id": "synthetic-planner",
+        "allocations": [
+          {
+            "assembly_id": "ASM-1",
+            "assignments": [
+              [
+                "core",
+                "C1"
+              ],
+              [
+                "housing",
+                "H1"
+              ]
+            ],
+            "frozen": true,
+            "installed_at": null,
+            "replaced_at": null,
+            "replacement_event_id": null,
+            "state": "reserved"
+          }
+        ],
+        "at_time": 0,
+        "knowledge_time": 0,
+        "part_order_bindings": [
+          [
+            "C1",
+            "ORDER-1"
+          ],
+          [
+            "H1",
+            "ORDER-1"
+          ],
+          [
+            "SUB",
+            "ORDER-1"
+          ]
+        ],
+        "quarantined_parts": [],
+        "sequence": 0,
+        "used_permits": []
+      },
+      {
+        "_source": {
+          "kind": "synthetic",
+          "record_id": "/history/ledger/1",
+          "system": "synthetic-protocol-fixture"
+        },
+        "action": "install",
+        "actor_id": "synthetic-shop",
+        "allocations": [
+          {
+            "assembly_id": "ASM-1",
+            "assignments": [
+              [
+                "core",
+                "C1"
+              ],
+              [
+                "housing",
+                "H1"
+              ]
+            ],
+            "frozen": true,
+            "installed_at": 2.0,
+            "replaced_at": null,
+            "replacement_event_id": null,
+            "state": "installed"
+          }
+        ],
+        "at_time": 2.0,
+        "knowledge_time": 2.0,
+        "part_order_bindings": [
+          [
+            "C1",
+            "ORDER-1"
+          ],
+          [
+            "H1",
+            "ORDER-1"
+          ],
+          [
+            "SUB",
+            "ORDER-1"
+          ]
+        ],
+        "quarantined_parts": [],
+        "sequence": 1,
+        "used_permits": []
+      },
+      {
+        "_source": {
+          "kind": "synthetic",
+          "record_id": "/history/ledger/2",
+          "system": "synthetic-protocol-fixture"
+        },
+        "action": "allocate",
+        "actor_id": "synthetic-planner",
+        "allocations": [
+          {
+            "assembly_id": "ASM-1",
+            "assignments": [
+              [
+                "core",
+                "C1"
+              ],
+              [
+                "housing",
+                "H1"
+              ]
+            ],
+            "frozen": true,
+            "installed_at": 2.0,
+            "replaced_at": null,
+            "replacement_event_id": null,
+            "state": "installed"
+          },
+          {
+            "assembly_id": "ASM-2",
+            "assignments": [
+              [
+                "housing",
+                "H2"
+              ],
+              [
+                "module",
+                "SUB"
+              ]
+            ],
+            "frozen": true,
+            "installed_at": null,
+            "replaced_at": null,
+            "replacement_event_id": null,
+            "state": "reserved"
+          }
+        ],
+        "at_time": 3.0,
+        "knowledge_time": 3.0,
+        "part_order_bindings": [
+          [
+            "C1",
+            "ORDER-1"
+          ],
+          [
+            "H1",
+            "ORDER-1"
+          ],
+          [
+            "H2",
+            "ORDER-2"
+          ],
+          [
+            "SUB",
+            "ORDER-2"
+          ]
+        ],
+        "quarantined_parts": [],
+        "sequence": 2,
+        "used_permits": []
+      }
+    ],
+    "metrics": {
+      "makespan": 40,
+      "order_completion": {
+        "ORDER-1": 3.0,
+        "ORDER-2": null
+      },
+      "order_first_completion": {
+        "ORDER-1": 3.0
+      },
+      "order_valid": {
+        "ORDER-1": true,
+        "ORDER-2": false
+      },
+      "plan_changes": 0,
+      "quality_pauses": 0,
+      "terminal_reason": null,
+      "unfinished_required_tasks": 2,
+      "unfulfilled_orders": 1,
+      "weighted_tardiness": 18.0
+    },
+    "segments": [
+      {
+        "_source": {
+          "kind": "synthetic",
+          "record_id": "dispatch:5:task:BUILD-SUB",
+          "system": "synthetic-protocol-fixture"
+        },
+        "assignments": {
+          "core": "C1",
+          "housing": "H1"
+        },
+        "end": 2.0,
+        "end_reason": "completed",
+        "kind": "assembly",
+        "part_ids": [
+          "C1",
+          "H1"
+        ],
+        "resources": [
+          "SUB-BENCH"
+        ],
+        "start": 0.0,
+        "task_id": "BUILD-SUB"
+      },
+      {
+        "_source": {
+          "kind": "synthetic",
+          "record_id": "dispatch:7:task:QC-SUB",
+          "system": "synthetic-protocol-fixture"
+        },
+        "assignments": {},
+        "end": 3.0,
+        "end_reason": "completed",
+        "kind": "inspection",
+        "part_ids": [
+          "C1",
+          "H1",
+          "SUB"
+        ],
+        "resources": [
+          "SOURCE-QA"
+        ],
+        "start": 2.0,
+        "task_id": "QC-SUB"
+      },
+      {
+        "_source": {
+          "kind": "synthetic",
+          "record_id": "dispatch:11:task:BUILD-TOP",
+          "system": "synthetic-protocol-fixture"
+        },
+        "assignments": {
+          "housing": "H2",
+          "module": "SUB"
+        },
+        "end": 4,
+        "end_reason": "observation_cutoff",
+        "kind": "assembly",
+        "part_ids": [
+          "C1",
+          "H1",
+          "H2",
+          "SUB"
+        ],
+        "resources": [
+          "TOP-BENCH"
+        ],
+        "start": 3.0,
+        "task_id": "BUILD-TOP"
+      }
+    ],
+    "steps": 6,
+    "work_snapshot": {
+      "_source": {
+        "kind": "synthetic",
+        "record_id": "/history/work_snapshot",
+        "system": "synthetic-protocol-fixture"
+      },
+      "at_time": 4,
+      "tasks": [
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/history/work_snapshot/tasks/0",
+            "system": "synthetic-protocol-fixture"
+          },
+          "assignments": {
+            "core": "C1",
+            "housing": "H1"
+          },
+          "part_ids": [],
+          "remaining": 0.0,
+          "resources": [],
+          "route_revision_id": null,
+          "status": "finished",
+          "task_id": "BUILD-SUB"
+        },
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/history/work_snapshot/tasks/1",
+            "system": "synthetic-protocol-fixture"
+          },
+          "assignments": {},
+          "part_ids": [],
+          "remaining": 0.0,
+          "resources": [],
+          "route_revision_id": null,
+          "status": "finished",
+          "task_id": "QC-SUB"
+        },
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/history/work_snapshot/tasks/2",
+            "system": "synthetic-protocol-fixture"
+          },
+          "assignments": {
+            "housing": "H2",
+            "module": "SUB"
+          },
+          "part_ids": [
+            "C1",
+            "H1",
+            "H2",
+            "SUB"
+          ],
+          "remaining": 5.0,
+          "resources": [
+            "TOP-BENCH"
+          ],
+          "route_revision_id": null,
+          "status": "processing",
+          "task_id": "BUILD-TOP"
+        },
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/history/work_snapshot/tasks/3",
+            "system": "synthetic-protocol-fixture"
+          },
+          "assignments": {},
+          "part_ids": [],
+          "remaining": 1.0,
+          "resources": [],
+          "route_revision_id": null,
+          "status": "pending",
+          "task_id": "QC-TOP"
+        }
+      ]
+    }
+  },
+  "mode": "synthetic_observation",
+  "scenario": {
+    "_source": {
+      "kind": "synthetic",
+      "record_id": "/scenario",
+      "system": "synthetic-protocol-fixture"
+    },
+    "base_instance_id": null,
+    "catalog": {
+      "_source": {
+        "kind": "synthetic",
+        "record_id": "/scenario/catalog",
+        "system": "synthetic-protocol-fixture"
+      },
+      "acceptance_rules": [
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/scenario/catalog/acceptance_rules/0",
+            "system": "synthetic-protocol-fixture"
+          },
+          "approved_by": "synthetic-quality",
+          "assembly_ids": [
+            "ASM-1"
+          ],
+          "effective_at": 0.0,
+          "evidence_id": "SYNTHETIC-CONTRACT-DELIVERY-ORDER-1",
+          "evidence_rule_ids": [
+            "CAP-SOURCE-FINAL"
+          ],
+          "known_at": 0.0,
+          "order_id": "ORDER-1",
+          "policy_id": "POLICY-DELIVERY-ORDER-1",
+          "requirement_id": "DELIVERY-ORDER-1",
+          "valid_until": null
+        },
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/scenario/catalog/acceptance_rules/1",
+            "system": "synthetic-protocol-fixture"
+          },
+          "approved_by": "synthetic-quality",
+          "assembly_ids": [
+            "ASM-2"
+          ],
+          "effective_at": 0.0,
+          "evidence_id": "SYNTHETIC-CONTRACT-DELIVERY-ORDER-2",
+          "evidence_rule_ids": [
+            "CAP-TOP-FINAL"
+          ],
+          "known_at": 0.0,
+          "order_id": "ORDER-2",
+          "policy_id": "POLICY-DELIVERY-ORDER-2",
+          "requirement_id": "DELIVERY-ORDER-2",
+          "valid_until": null
+        }
+      ],
+      "assemblies": [
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/scenario/catalog/assemblies/0",
+            "system": "synthetic-protocol-fixture"
+          },
+          "assembly_id": "ASM-1",
+          "combination_rule_id": "PAIR",
+          "operation_id": "SYN-KIT-ASSEMBLY",
+          "order_id": "ORDER-1",
+          "slots": [
+            {
+              "requirement_id": "REQ-CORE",
+              "slot_id": "core",
+              "use_rule_id": "USE-CORE"
+            },
+            {
+              "requirement_id": "REQ-HOUSING",
+              "slot_id": "housing",
+              "use_rule_id": "USE-HOUSING"
+            }
+          ]
+        },
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/scenario/catalog/assemblies/1",
+            "system": "synthetic-protocol-fixture"
+          },
+          "assembly_id": "ASM-2",
+          "combination_rule_id": "TOP-PAIR",
+          "operation_id": "TOP",
+          "order_id": "ORDER-2",
+          "slots": [
+            {
+              "requirement_id": "REQ-MODULE",
+              "slot_id": "module",
+              "use_rule_id": "USE-MODULE"
+            },
+            {
+              "requirement_id": "REQ-HOUSING",
+              "slot_id": "housing",
+              "use_rule_id": "USE-HOUSING"
+            }
+          ]
+        }
+      ],
+      "assembly_outputs": [
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/scenario/catalog/assembly_outputs/0",
+            "system": "synthetic-protocol-fixture"
+          },
+          "approved_by": "synthetic-quality",
+          "assembly_id": "ASM-1",
+          "effective_at": 0.0,
+          "evidence_id": "SYNTHETIC-OUTPUT-IDENTITY",
+          "known_at": 0.0,
+          "part_id": "SUB",
+          "qualification_mode": "live_source_and_fresh_release"
+        }
+      ],
+      "authorities": [
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/scenario/catalog/authorities/0",
+            "system": "synthetic-protocol-fixture"
+          },
+          "actor_id": "synthetic-quality",
+          "permissions": [
+            "release",
+            "restore",
+            "final_acceptance",
+            "approve_evidence_rule",
+            "version_effective",
+            "approve_output_rule",
+            "hold",
+            "replacement_approved",
+            "approve_acceptance_rule",
+            "rework_approved",
+            "rework_completed",
+            "approve_use_rule",
+            "approve_combination_rule",
+            "return_to_stock",
+            "transfer_approved",
+            "evidence_revoked",
+            "inspection_passed",
+            "assembly_release"
+          ],
+          "scope": {
+            "assembly_ids": [],
+            "batch_ids": [],
+            "configuration_ids": [],
+            "order_ids": [],
+            "part_ids": [],
+            "requirement_ids": []
+          }
+        },
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/scenario/catalog/authorities/1",
+            "system": "synthetic-protocol-fixture"
+          },
+          "actor_id": "synthetic-planner",
+          "permissions": [
+            "reallocate",
+            "approve_work_estimate",
+            "allocate"
+          ],
+          "scope": {
+            "assembly_ids": [],
+            "batch_ids": [],
+            "configuration_ids": [],
+            "order_ids": [],
+            "part_ids": [],
+            "requirement_ids": []
+          }
+        },
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/scenario/catalog/authorities/2",
+            "system": "synthetic-protocol-fixture"
+          },
+          "actor_id": "synthetic-shop",
+          "permissions": [
+            "install",
+            "return_removed_part",
+            "replace_installed",
+            "confirm_restoration"
+          ],
+          "scope": {
+            "assembly_ids": [],
+            "batch_ids": [],
+            "configuration_ids": [],
+            "order_ids": [],
+            "part_ids": [],
+            "requirement_ids": []
+          }
+        },
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/scenario/catalog/authorities/3",
+            "system": "synthetic-protocol-fixture"
+          },
+          "actor_id": "synthetic-plan-approver",
+          "permissions": [
+            "transfer_approved"
+          ],
+          "scope": {
+            "assembly_ids": [],
+            "batch_ids": [],
+            "configuration_ids": [],
+            "order_ids": [],
+            "part_ids": [],
+            "requirement_ids": []
+          }
+        }
+      ],
+      "combination_rules": [
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/scenario/catalog/combination_rules/0",
+            "system": "synthetic-protocol-fixture"
+          },
+          "approved_by": "synthetic-quality",
+          "configuration_id": "CONFIG-1",
+          "effective_at": 0.0,
+          "evidence_id": "SYNTHETIC-COMBINATION-POLICY",
+          "known_at": 0.0,
+          "operation_id": "SYN-KIT-ASSEMBLY",
+          "part_combinations": null,
+          "rule_id": "PAIR",
+          "slot_ids": [
+            "core",
+            "housing"
+          ],
+          "version_combinations": [
+            [
+              "A",
+              "A"
+            ],
+            [
+              "B",
+              "B"
+            ]
+          ]
+        },
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/scenario/catalog/combination_rules/1",
+            "system": "synthetic-protocol-fixture"
+          },
+          "approved_by": "synthetic-quality",
+          "configuration_id": "CONFIG-1",
+          "effective_at": 0.0,
+          "evidence_id": "SYNTHETIC-TOP-PAIR",
+          "known_at": 0.0,
+          "operation_id": "TOP",
+          "part_combinations": null,
+          "rule_id": "TOP-PAIR",
+          "slot_ids": [
+            "module",
+            "housing"
+          ],
+          "version_combinations": [
+            [
+              "A",
+              "A"
+            ]
+          ]
+        }
+      ],
+      "dependencies": [],
+      "evidence_mode": "controlled",
+      "evidence_rules": [
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/scenario/catalog/evidence_rules/0",
+            "system": "synthetic-protocol-fixture"
+          },
+          "approved_by": "synthetic-quality",
+          "basis": "prior_record",
+          "effective_at": 0.0,
+          "event_kind": "release",
+          "evidence_id": "SYNTHETIC-DECLARATION-CAP-initial-release-C1",
+          "known_at": 0.0,
+          "operation_ids": [],
+          "permitted_versions": [
+            "A"
+          ],
+          "rule_id": "CAP-initial-release-C1",
+          "scope": {
+            "assembly_ids": [],
+            "batch_ids": [],
+            "configuration_ids": [],
+            "order_ids": [],
+            "part_ids": [
+              "C1"
+            ],
+            "requirement_ids": [
+              "REQ-CORE"
+            ]
+          },
+          "task_id": null,
+          "valid_until": null
+        },
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/scenario/catalog/evidence_rules/1",
+            "system": "synthetic-protocol-fixture"
+          },
+          "approved_by": "synthetic-quality",
+          "basis": "prior_record",
+          "effective_at": 0.0,
+          "event_kind": "release",
+          "evidence_id": "SYNTHETIC-DECLARATION-CAP-initial-release-C2",
+          "known_at": 0.0,
+          "operation_ids": [],
+          "permitted_versions": [
+            "A"
+          ],
+          "rule_id": "CAP-initial-release-C2",
+          "scope": {
+            "assembly_ids": [],
+            "batch_ids": [],
+            "configuration_ids": [],
+            "order_ids": [],
+            "part_ids": [
+              "C2"
+            ],
+            "requirement_ids": [
+              "REQ-CORE"
+            ]
+          },
+          "task_id": null,
+          "valid_until": null
+        },
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/scenario/catalog/evidence_rules/2",
+            "system": "synthetic-protocol-fixture"
+          },
+          "approved_by": "synthetic-quality",
+          "basis": "prior_record",
+          "effective_at": 0.0,
+          "event_kind": "release",
+          "evidence_id": "SYNTHETIC-DECLARATION-CAP-initial-release-H1",
+          "known_at": 0.0,
+          "operation_ids": [],
+          "permitted_versions": [
+            "A"
+          ],
+          "rule_id": "CAP-initial-release-H1",
+          "scope": {
+            "assembly_ids": [],
+            "batch_ids": [],
+            "configuration_ids": [],
+            "order_ids": [],
+            "part_ids": [
+              "H1"
+            ],
+            "requirement_ids": [
+              "REQ-HOUSING"
+            ]
+          },
+          "task_id": null,
+          "valid_until": null
+        },
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/scenario/catalog/evidence_rules/3",
+            "system": "synthetic-protocol-fixture"
+          },
+          "approved_by": "synthetic-quality",
+          "basis": "prior_record",
+          "effective_at": 0.0,
+          "event_kind": "release",
+          "evidence_id": "SYNTHETIC-DECLARATION-CAP-initial-release-H2",
+          "known_at": 0.0,
+          "operation_ids": [],
+          "permitted_versions": [
+            "A"
+          ],
+          "rule_id": "CAP-initial-release-H2",
+          "scope": {
+            "assembly_ids": [],
+            "batch_ids": [],
+            "configuration_ids": [],
+            "order_ids": [],
+            "part_ids": [
+              "H2"
+            ],
+            "requirement_ids": [
+              "REQ-HOUSING"
+            ]
+          },
+          "task_id": null,
+          "valid_until": null
+        },
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/scenario/catalog/evidence_rules/4",
+            "system": "synthetic-protocol-fixture"
+          },
+          "approved_by": "synthetic-quality",
+          "basis": "work_completion",
+          "effective_at": 0.0,
+          "event_kind": "release",
+          "evidence_id": "SYNTHETIC-DECLARATION-CAP-release-SUB",
+          "known_at": 0.0,
+          "operation_ids": [],
+          "permitted_versions": [
+            "A"
+          ],
+          "rule_id": "CAP-release-SUB",
+          "scope": {
+            "assembly_ids": [],
+            "batch_ids": [],
+            "configuration_ids": [],
+            "order_ids": [],
+            "part_ids": [
+              "SUB"
+            ],
+            "requirement_ids": [
+              "REQ-MODULE"
+            ]
+          },
+          "task_id": "QC-SUB",
+          "valid_until": null
+        },
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/scenario/catalog/evidence_rules/5",
+            "system": "synthetic-protocol-fixture"
+          },
+          "approved_by": "synthetic-quality",
+          "basis": "work_completion",
+          "effective_at": 0.0,
+          "event_kind": "final_acceptance",
+          "evidence_id": "SYNTHETIC-DECLARATION-CAP-SOURCE-FINAL",
+          "known_at": 0.0,
+          "operation_ids": [],
+          "permitted_versions": [],
+          "rule_id": "CAP-SOURCE-FINAL",
+          "scope": {
+            "assembly_ids": [
+              "ASM-1"
+            ],
+            "batch_ids": [],
+            "configuration_ids": [],
+            "order_ids": [],
+            "part_ids": [],
+            "requirement_ids": []
+          },
+          "task_id": "QC-SUB",
+          "valid_until": null
+        },
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/scenario/catalog/evidence_rules/6",
+            "system": "synthetic-protocol-fixture"
+          },
+          "approved_by": "synthetic-quality",
+          "basis": "work_completion",
+          "effective_at": 0.0,
+          "event_kind": "final_acceptance",
+          "evidence_id": "SYNTHETIC-DECLARATION-CAP-TOP-FINAL",
+          "known_at": 0.0,
+          "operation_ids": [],
+          "permitted_versions": [],
+          "rule_id": "CAP-TOP-FINAL",
+          "scope": {
+            "assembly_ids": [
+              "ASM-2"
+            ],
+            "batch_ids": [],
+            "configuration_ids": [],
+            "order_ids": [],
+            "part_ids": [],
+            "requirement_ids": []
+          },
+          "task_id": "QC-TOP",
+          "valid_until": null
+        }
+      ],
+      "hold_flowdown": "actual_genealogy",
+      "orders": [
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/scenario/catalog/orders/0",
+            "system": "synthetic-protocol-fixture"
+          },
+          "allow_reallocation": true,
+          "configuration_id": "CONFIG-1",
+          "due_time": 21.0,
+          "order_id": "ORDER-1",
+          "priority": 1.0
+        },
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/scenario/catalog/orders/1",
+            "system": "synthetic-protocol-fixture"
+          },
+          "allow_reallocation": true,
+          "configuration_id": "CONFIG-1",
+          "due_time": 22.0,
+          "order_id": "ORDER-2",
+          "priority": 1.0
+        }
+      ],
+      "parts": [
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/scenario/catalog/parts/0",
+            "system": "synthetic-protocol-fixture"
+          },
+          "available_from": 0.0,
+          "batch_id": "CORE-BATCH-1",
+          "item_id": "CORE",
+          "owner_order_id": null,
+          "part_id": "C1",
+          "provenance": "synthetic",
+          "shared_pool": true,
+          "structure_kind": "leaf",
+          "version": "A"
+        },
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/scenario/catalog/parts/1",
+            "system": "synthetic-protocol-fixture"
+          },
+          "available_from": 0.0,
+          "batch_id": "CORE-BATCH-2",
+          "item_id": "CORE",
+          "owner_order_id": null,
+          "part_id": "C2",
+          "provenance": "synthetic",
+          "shared_pool": true,
+          "structure_kind": "leaf",
+          "version": "A"
+        },
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/scenario/catalog/parts/2",
+            "system": "synthetic-protocol-fixture"
+          },
+          "available_from": 0.0,
+          "batch_id": "HOUSING-BATCH-1",
+          "item_id": "HOUSING",
+          "owner_order_id": null,
+          "part_id": "H1",
+          "provenance": "synthetic",
+          "shared_pool": true,
+          "structure_kind": "leaf",
+          "version": "A"
+        },
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/scenario/catalog/parts/3",
+            "system": "synthetic-protocol-fixture"
+          },
+          "available_from": 0.0,
+          "batch_id": "HOUSING-BATCH-2",
+          "item_id": "HOUSING",
+          "owner_order_id": null,
+          "part_id": "H2",
+          "provenance": "synthetic",
+          "shared_pool": true,
+          "structure_kind": "leaf",
+          "version": "A"
+        },
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/scenario/catalog/parts/4",
+            "system": "synthetic-protocol-fixture"
+          },
+          "available_from": 0.0,
+          "batch_id": "SUB-BATCH",
+          "item_id": "MODULE",
+          "owner_order_id": "ORDER-1",
+          "part_id": "SUB",
+          "provenance": "synthetic physical assembly output",
+          "shared_pool": false,
+          "structure_kind": "assembly",
+          "version": "A"
+        }
+      ],
+      "projection_rules": [],
+      "provenance": "synthetic two-level physical genealogy; live source plus fresh output release",
+      "task_result_rules": [],
+      "use_rules": [
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/scenario/catalog/use_rules/0",
+            "system": "synthetic-protocol-fixture"
+          },
+          "approved_by": "synthetic-quality",
+          "configuration_id": "CONFIG-1",
+          "effective_at": 0.0,
+          "evidence_id": "SYNTHETIC-POLICY-CORE",
+          "item_ids": [
+            "CORE"
+          ],
+          "known_at": 0.0,
+          "permitted_versions": [
+            "B",
+            "A"
+          ],
+          "requirement_id": "REQ-CORE",
+          "rule_id": "USE-CORE"
+        },
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/scenario/catalog/use_rules/1",
+            "system": "synthetic-protocol-fixture"
+          },
+          "approved_by": "synthetic-quality",
+          "configuration_id": "CONFIG-1",
+          "effective_at": 0.0,
+          "evidence_id": "SYNTHETIC-POLICY-HOUSING",
+          "item_ids": [
+            "HOUSING"
+          ],
+          "known_at": 0.0,
+          "permitted_versions": [
+            "B",
+            "A"
+          ],
+          "requirement_id": "REQ-HOUSING",
+          "rule_id": "USE-HOUSING"
+        },
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/scenario/catalog/use_rules/2",
+            "system": "synthetic-protocol-fixture"
+          },
+          "approved_by": "synthetic-quality",
+          "configuration_id": "CONFIG-1",
+          "effective_at": 0.0,
+          "evidence_id": "SYNTHETIC-MODULE-USE",
+          "item_ids": [
+            "MODULE"
+          ],
+          "known_at": 0.0,
+          "permitted_versions": [
+            "A"
+          ],
+          "requirement_id": "REQ-MODULE",
+          "rule_id": "USE-MODULE"
+        }
+      ]
+    },
+    "conditional_events": [],
+    "deliveries": [
+      {
+        "_source": {
+          "kind": "synthetic",
+          "record_id": "/scenario/deliveries/0",
+          "system": "synthetic-protocol-fixture"
+        },
+        "acceptance_event_ids": [],
+        "acceptance_requirement_ids": [
+          "DELIVERY-ORDER-1"
+        ],
+        "assembly_ids": [
+          "ASM-1"
+        ],
+        "order_id": "ORDER-1",
+        "terminal_tasks": [
+          "QC-SUB"
+        ]
+      },
+      {
+        "_source": {
+          "kind": "synthetic",
+          "record_id": "/scenario/deliveries/1",
+          "system": "synthetic-protocol-fixture"
+        },
+        "acceptance_event_ids": [],
+        "acceptance_requirement_ids": [
+          "DELIVERY-ORDER-2"
+        ],
+        "assembly_ids": [
+          "ASM-2"
+        ],
+        "order_id": "ORDER-2",
+        "terminal_tasks": [
+          "QC-TOP"
+        ]
+      }
+    ],
+    "external_events": [
+      {
+        "_source": {
+          "basis": "recorded_task",
+          "kind": "synthetic",
+          "record_id": "/history/events/5",
+          "system": "synthetic-protocol-fixture",
+          "work_task_id": "QC-SUB"
+        },
+        "actor_id": "synthetic-quality",
+        "approved_route": [],
+        "destination_order_id": null,
+        "effective_at": 3.0,
+        "event_id": "release-SUB",
+        "evidence_id": "SYNTHETIC-EVIDENCE-release-SUB",
+        "evidence_rule_id": "CAP-release-SUB",
+        "inspection_id": null,
+        "kind": "release",
+        "known_at": 3.0,
+        "occurred_at": 3.0,
+        "part_version": "A",
+        "permitted_versions": null,
+        "related_event_id": null,
+        "replacement_part_id": null,
+        "required_inspections": [],
+        "rule_id": null,
+        "scope": {
+          "assembly_ids": [],
+          "batch_ids": [],
+          "configuration_ids": [],
+          "order_ids": [],
+          "part_ids": [
+            "SUB"
+          ],
+          "requirement_ids": [
+            "REQ-MODULE"
+          ]
+        },
+        "source_order_id": null,
+        "valid_until": null,
+        "work_completed_at": 3.0,
+        "work_task_id": "QC-SUB"
+      },
+      {
+        "_source": {
+          "basis": "recorded_task",
+          "kind": "synthetic",
+          "record_id": "/history/events/6",
+          "system": "synthetic-protocol-fixture",
+          "work_task_id": "QC-SUB"
+        },
+        "actor_id": "synthetic-quality",
+        "approved_route": [],
+        "destination_order_id": null,
+        "effective_at": 3.0,
+        "event_id": "SOURCE-FINAL",
+        "evidence_id": "SYNTHETIC-EVIDENCE-SOURCE-FINAL",
+        "evidence_rule_id": "CAP-SOURCE-FINAL",
+        "inspection_id": null,
+        "kind": "final_acceptance",
+        "known_at": 3.0,
+        "occurred_at": 3.0,
+        "part_version": null,
+        "permitted_versions": null,
+        "related_event_id": null,
+        "replacement_part_id": null,
+        "required_inspections": [],
+        "rule_id": null,
+        "scope": {
+          "assembly_ids": [
+            "ASM-1"
+          ],
+          "batch_ids": [],
+          "configuration_ids": [],
+          "order_ids": [],
+          "part_ids": [],
+          "requirement_ids": []
+        },
+        "source_order_id": null,
+        "valid_until": null,
+        "work_completed_at": 3.0,
+        "work_task_id": "QC-SUB"
+      }
+    ],
+    "horizon": 40,
+    "initial_assignments": [
+      [
+        "ASM-1",
+        [
+          [
+            "core",
+            "C1"
+          ],
+          [
+            "housing",
+            "H1"
+          ]
+        ]
+      ]
+    ],
+    "initial_events": [
+      {
+        "_source": {
+          "basis": "prior_record",
+          "kind": "synthetic",
+          "record_id": "/history/events/0",
+          "system": "synthetic-protocol-fixture"
+        },
+        "actor_id": "synthetic-quality",
+        "approved_route": [],
+        "destination_order_id": null,
+        "effective_at": 0,
+        "event_id": "initial-release-C1",
+        "evidence_id": "SYNTHETIC-EVIDENCE-initial-release-C1",
+        "evidence_rule_id": "CAP-initial-release-C1",
+        "inspection_id": null,
+        "kind": "release",
+        "known_at": 0,
+        "occurred_at": 0,
+        "part_version": "A",
+        "permitted_versions": null,
+        "related_event_id": null,
+        "replacement_part_id": null,
+        "required_inspections": [],
+        "rule_id": null,
+        "scope": {
+          "assembly_ids": [],
+          "batch_ids": [],
+          "configuration_ids": [],
+          "order_ids": [],
+          "part_ids": [
+            "C1"
+          ],
+          "requirement_ids": [
+            "REQ-CORE"
+          ]
+        },
+        "source_order_id": null,
+        "valid_until": null,
+        "work_completed_at": null,
+        "work_task_id": null
+      },
+      {
+        "_source": {
+          "basis": "prior_record",
+          "kind": "synthetic",
+          "record_id": "/history/events/1",
+          "system": "synthetic-protocol-fixture"
+        },
+        "actor_id": "synthetic-quality",
+        "approved_route": [],
+        "destination_order_id": null,
+        "effective_at": 0,
+        "event_id": "initial-release-C2",
+        "evidence_id": "SYNTHETIC-EVIDENCE-initial-release-C2",
+        "evidence_rule_id": "CAP-initial-release-C2",
+        "inspection_id": null,
+        "kind": "release",
+        "known_at": 0,
+        "occurred_at": 0,
+        "part_version": "A",
+        "permitted_versions": null,
+        "related_event_id": null,
+        "replacement_part_id": null,
+        "required_inspections": [],
+        "rule_id": null,
+        "scope": {
+          "assembly_ids": [],
+          "batch_ids": [],
+          "configuration_ids": [],
+          "order_ids": [],
+          "part_ids": [
+            "C2"
+          ],
+          "requirement_ids": [
+            "REQ-CORE"
+          ]
+        },
+        "source_order_id": null,
+        "valid_until": null,
+        "work_completed_at": null,
+        "work_task_id": null
+      },
+      {
+        "_source": {
+          "basis": "prior_record",
+          "kind": "synthetic",
+          "record_id": "/history/events/2",
+          "system": "synthetic-protocol-fixture"
+        },
+        "actor_id": "synthetic-quality",
+        "approved_route": [],
+        "destination_order_id": null,
+        "effective_at": 0,
+        "event_id": "initial-release-H1",
+        "evidence_id": "SYNTHETIC-EVIDENCE-initial-release-H1",
+        "evidence_rule_id": "CAP-initial-release-H1",
+        "inspection_id": null,
+        "kind": "release",
+        "known_at": 0,
+        "occurred_at": 0,
+        "part_version": "A",
+        "permitted_versions": null,
+        "related_event_id": null,
+        "replacement_part_id": null,
+        "required_inspections": [],
+        "rule_id": null,
+        "scope": {
+          "assembly_ids": [],
+          "batch_ids": [],
+          "configuration_ids": [],
+          "order_ids": [],
+          "part_ids": [
+            "H1"
+          ],
+          "requirement_ids": [
+            "REQ-HOUSING"
+          ]
+        },
+        "source_order_id": null,
+        "valid_until": null,
+        "work_completed_at": null,
+        "work_task_id": null
+      },
+      {
+        "_source": {
+          "basis": "prior_record",
+          "kind": "synthetic",
+          "record_id": "/history/events/3",
+          "system": "synthetic-protocol-fixture"
+        },
+        "actor_id": "synthetic-quality",
+        "approved_route": [],
+        "destination_order_id": null,
+        "effective_at": 0,
+        "event_id": "initial-release-H2",
+        "evidence_id": "SYNTHETIC-EVIDENCE-initial-release-H2",
+        "evidence_rule_id": "CAP-initial-release-H2",
+        "inspection_id": null,
+        "kind": "release",
+        "known_at": 0,
+        "occurred_at": 0,
+        "part_version": "A",
+        "permitted_versions": null,
+        "related_event_id": null,
+        "replacement_part_id": null,
+        "required_inspections": [],
+        "rule_id": null,
+        "scope": {
+          "assembly_ids": [],
+          "batch_ids": [],
+          "configuration_ids": [],
+          "order_ids": [],
+          "part_ids": [
+            "H2"
+          ],
+          "requirement_ids": [
+            "REQ-HOUSING"
+          ]
+        },
+        "source_order_id": null,
+        "valid_until": null,
+        "work_completed_at": null,
+        "work_task_id": null
+      },
+      {
+        "_source": {
+          "basis": "decision",
+          "kind": "synthetic",
+          "record_id": "/history/events/4",
+          "system": "synthetic-protocol-fixture"
+        },
+        "actor_id": "synthetic-plan-approver",
+        "approved_route": [],
+        "destination_order_id": "ORDER-2",
+        "effective_at": 0,
+        "event_id": "transfer-SUB",
+        "evidence_id": "SYNTHETIC-EVIDENCE-transfer-SUB",
+        "evidence_rule_id": null,
+        "inspection_id": null,
+        "kind": "transfer_approved",
+        "known_at": 0,
+        "occurred_at": 0,
+        "part_version": null,
+        "permitted_versions": [
+          "A"
+        ],
+        "related_event_id": null,
+        "replacement_part_id": null,
+        "required_inspections": [],
+        "rule_id": "USE-MODULE",
+        "scope": {
+          "assembly_ids": [],
+          "batch_ids": [],
+          "configuration_ids": [
+            "CONFIG-1"
+          ],
+          "order_ids": [
+            "ORDER-2",
+            "ORDER-1"
+          ],
+          "part_ids": [
+            "SUB"
+          ],
+          "requirement_ids": [
+            "REQ-MODULE"
+          ]
+        },
+        "source_order_id": "ORDER-1",
+        "valid_until": null,
+        "work_completed_at": null,
+        "work_task_id": null
+      }
+    ],
+    "initial_frozen_assemblies": [
+      "ASM-1"
+    ],
+    "observation_end": 18,
+    "outcomes": [],
+    "part_producers": [
+      [
+        "SUB",
+        "BUILD-SUB"
+      ]
+    ],
+    "provenance": "SYNTHETIC hierarchy mechanism only; output policy, times and outcomes require site calibration",
+    "resources": [
+      {
+        "_source": {
+          "kind": "synthetic",
+          "record_id": "/scenario/resources/0",
+          "system": "synthetic-protocol-fixture"
+        },
+        "resource_id": "SUB-BENCH",
+        "windows": [
+          [
+            0.0,
+            "unbounded"
+          ]
+        ]
+      },
+      {
+        "_source": {
+          "kind": "synthetic",
+          "record_id": "/scenario/resources/1",
+          "system": "synthetic-protocol-fixture"
+        },
+        "resource_id": "SOURCE-QA",
+        "windows": [
+          [
+            0.0,
+            "unbounded"
+          ]
+        ]
+      },
+      {
+        "_source": {
+          "kind": "synthetic",
+          "record_id": "/scenario/resources/2",
+          "system": "synthetic-protocol-fixture"
+        },
+        "resource_id": "TOP-BENCH",
+        "windows": [
+          [
+            0.0,
+            "unbounded"
+          ]
+        ]
+      },
+      {
+        "_source": {
+          "kind": "synthetic",
+          "record_id": "/scenario/resources/3",
+          "system": "synthetic-protocol-fixture"
+        },
+        "resource_id": "TOP-QA",
+        "windows": [
+          [
+            0.0,
+            "unbounded"
+          ]
+        ]
+      },
+      {
+        "_source": {
+          "kind": "synthetic",
+          "record_id": "/scenario/resources/4",
+          "system": "synthetic-protocol-fixture"
+        },
+        "resource_id": "REWORK",
+        "windows": [
+          [
+            0.0,
+            "unbounded"
+          ]
+        ]
+      }
+    ],
+    "route_revisions": [],
+    "scenario_id": "synthetic-work-estimate-longer",
+    "tasks": [
+      {
+        "_source": {
+          "kind": "synthetic",
+          "record_id": "/scenario/tasks/0",
+          "system": "synthetic-protocol-fixture"
+        },
+        "assembly_id": "ASM-1",
+        "authorization_event_id": null,
+        "duration": 2,
+        "evidence_rule_ids": [],
+        "inspection_id": null,
+        "interruption_policy": "pause_and_retain_parts",
+        "kind": "assembly",
+        "operation_id": "SYN-KIT-ASSEMBLY",
+        "order_id": "ORDER-1",
+        "part_id": null,
+        "predecessors": [],
+        "quality_needs": [],
+        "release_time": 0.0,
+        "replacement_part_id": null,
+        "required": true,
+        "required_result_requirement_ids": [],
+        "required_result_rule_ids": [],
+        "resource_options": [
+          [
+            "SUB-BENCH"
+          ]
+        ],
+        "route_revision_id": null,
+        "slot_id": null,
+        "task_id": "BUILD-SUB"
+      },
+      {
+        "_source": {
+          "kind": "synthetic",
+          "record_id": "/scenario/tasks/1",
+          "system": "synthetic-protocol-fixture"
+        },
+        "assembly_id": "ASM-1",
+        "authorization_event_id": null,
+        "duration": 1,
+        "evidence_rule_ids": [
+          "CAP-release-SUB",
+          "CAP-SOURCE-FINAL"
+        ],
+        "inspection_id": null,
+        "interruption_policy": "pause_and_retain_parts",
+        "kind": "inspection",
+        "operation_id": "SUB-QC",
+        "order_id": "ORDER-1",
+        "part_id": "SUB",
+        "predecessors": [
+          "BUILD-SUB"
+        ],
+        "quality_needs": [],
+        "release_time": 0.0,
+        "replacement_part_id": null,
+        "required": true,
+        "required_result_requirement_ids": [],
+        "required_result_rule_ids": [],
+        "resource_options": [
+          [
+            "SOURCE-QA"
+          ]
+        ],
+        "route_revision_id": null,
+        "slot_id": null,
+        "task_id": "QC-SUB"
+      },
+      {
+        "_source": {
+          "kind": "synthetic",
+          "record_id": "/scenario/tasks/2",
+          "system": "synthetic-protocol-fixture"
+        },
+        "assembly_id": "ASM-2",
+        "authorization_event_id": null,
+        "duration": 6,
+        "evidence_rule_ids": [],
+        "inspection_id": null,
+        "interruption_policy": "pause_and_retain_parts",
+        "kind": "assembly",
+        "operation_id": "TOP",
+        "order_id": "ORDER-2",
+        "part_id": null,
+        "predecessors": [
+          "QC-SUB"
+        ],
+        "quality_needs": [],
+        "release_time": 0,
+        "replacement_part_id": null,
+        "required": true,
+        "required_result_requirement_ids": [],
+        "required_result_rule_ids": [],
+        "resource_options": [
+          [
+            "TOP-BENCH"
+          ]
+        ],
+        "route_revision_id": null,
+        "slot_id": null,
+        "task_id": "BUILD-TOP"
+      },
+      {
+        "_source": {
+          "kind": "synthetic",
+          "record_id": "/scenario/tasks/3",
+          "system": "synthetic-protocol-fixture"
+        },
+        "assembly_id": "ASM-2",
+        "authorization_event_id": null,
+        "duration": 1,
+        "evidence_rule_ids": [
+          "CAP-TOP-FINAL"
+        ],
+        "inspection_id": null,
+        "interruption_policy": "pause_and_retain_parts",
+        "kind": "inspection",
+        "operation_id": "TOP-QC",
+        "order_id": "ORDER-2",
+        "part_id": null,
+        "predecessors": [
+          "BUILD-TOP"
+        ],
+        "quality_needs": [],
+        "release_time": 0.0,
+        "replacement_part_id": null,
+        "required": true,
+        "required_result_requirement_ids": [],
+        "required_result_rule_ids": [],
+        "resource_options": [
+          [
+            "TOP-QA"
+          ]
+        ],
+        "route_revision_id": null,
+        "slot_id": null,
+        "task_id": "QC-TOP"
+      }
+    ],
+    "work_estimates": []
+  },
+  "schema_version": "quality-recovery-input-v1",
+  "time_basis": {
+    "origin": "2026-10-19T00:00:00+08:00",
+    "unit": "synthetic"
+  }
+}

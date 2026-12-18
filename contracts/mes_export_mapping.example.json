@@ -1,0 +1,41 @@
+{
+  "description": "MES导出分区映射示例；各分区内部按request.schema.json构造，保留逐记录来源。",
+  "mappings": [
+    {
+      "source": "/metadata/schema_version",
+      "target": "/schema_version"
+    },
+    {
+      "source": "/metadata/request_id",
+      "target": "/request_id"
+    },
+    {
+      "source": "/metadata/snapshot_id",
+      "target": "/snapshot_id"
+    },
+    {
+      "source": "/metadata/revision",
+      "target": "/snapshot_revision"
+    },
+    {
+      "source": "/metadata/expected_revision",
+      "target": "/expected_snapshot_revision"
+    },
+    {
+      "source": "/identities/planner",
+      "target": "/planner_actor"
+    },
+    {
+      "source": "/identities/shop",
+      "target": "/shop_actor"
+    },
+    {
+      "source": "/current_observation",
+      "target": "/observation"
+    },
+    {
+      "source": "/declared_conditions",
+      "target": "/conditions"
+    }
+  ]
+}

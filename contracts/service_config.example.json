@@ -1,0 +1,14 @@
+{
+  "allowed_actor_pairs": [
+    [
+      "synthetic-planner",
+      "synthetic-shop"
+    ]
+  ],
+  "allowed_input_modes": [
+    "synthetic_observation"
+  ],
+  "max_concurrent_runs": 1,
+  "timeout_seconds": 900,
+  "max_body_bytes": 8388608
+}

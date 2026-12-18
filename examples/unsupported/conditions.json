@@ -1,0 +1,246 @@
+{
+  "_source": {
+    "kind": "synthetic",
+    "record_id": "/plan",
+    "system": "synthetic-plan-conditions"
+  },
+  "cases": [
+    {
+      "_source": {
+        "kind": "synthetic",
+        "record_id": "/plan/cases/0",
+        "system": "synthetic-plan-conditions"
+      },
+      "case_id": "longer",
+      "notice_work_links": [],
+      "notices": [],
+      "outcomes": [
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/plan/cases/0/outcomes/0",
+            "system": "synthetic-plan-conditions"
+          },
+          "effective_delay": 0.0,
+          "events": [
+            {
+              "_source": {
+                "kind": "synthetic",
+                "record_id": "/plan/cases/0/outcomes/0/events/0",
+                "system": "synthetic-plan-conditions"
+              },
+              "actor_id": "synthetic-quality",
+              "approved_route": [],
+              "destination_order_id": null,
+              "effective_at": 0,
+              "event_id": "TOP-FINAL",
+              "evidence_id": "SYNTHETIC-EVIDENCE-TOP-FINAL",
+              "evidence_rule_id": "CAP-TOP-FINAL",
+              "inspection_id": null,
+              "kind": "final_acceptance",
+              "known_at": 0,
+              "occurred_at": 0,
+              "part_version": null,
+              "permitted_versions": null,
+              "related_event_id": null,
+              "replacement_part_id": null,
+              "required_inspections": [],
+              "rule_id": null,
+              "scope": {
+                "assembly_ids": [
+                  "ASM-2"
+                ],
+                "batch_ids": [],
+                "configuration_ids": [],
+                "order_ids": [],
+                "part_ids": [],
+                "requirement_ids": []
+              },
+              "source_order_id": null,
+              "valid_until": null,
+              "work_completed_at": 0,
+              "work_task_id": "QC-TOP"
+            }
+          ],
+          "known_delay": 0.0,
+          "provenance": "synthetic outcome oracle",
+          "route_revision_id": null,
+          "task_id": "QC-TOP"
+        }
+      ],
+      "route_revisions": [],
+      "task_result_rules": [],
+      "work_estimates": [
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/plan/cases/0/work_estimates/0",
+            "system": "synthetic-plan-conditions"
+          },
+          "approved_by": "synthetic-planner",
+          "basis_at": 5,
+          "basis_mode": "observed_work",
+          "effective_at": 5,
+          "estimate_id": "future-longer",
+          "evidence_id": "SYNTHETIC-FUTURE-ESTIMATE",
+          "known_at": 5,
+          "remaining_work": 7,
+          "task_id": "BUILD-TOP"
+        }
+      ]
+    },
+    {
+      "_source": {
+        "kind": "synthetic",
+        "record_id": "/plan/cases/1",
+        "system": "synthetic-plan-conditions"
+      },
+      "case_id": "shorter",
+      "notice_work_links": [],
+      "notices": [],
+      "outcomes": [
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/plan/cases/1/outcomes/0",
+            "system": "synthetic-plan-conditions"
+          },
+          "effective_delay": 0.0,
+          "events": [
+            {
+              "_source": {
+                "kind": "synthetic",
+                "record_id": "/plan/cases/1/outcomes/0/events/0",
+                "system": "synthetic-plan-conditions"
+              },
+              "actor_id": "synthetic-quality",
+              "approved_route": [],
+              "destination_order_id": null,
+              "effective_at": 0,
+              "event_id": "TOP-FINAL",
+              "evidence_id": "SYNTHETIC-EVIDENCE-TOP-FINAL",
+              "evidence_rule_id": "CAP-TOP-FINAL",
+              "inspection_id": null,
+              "kind": "final_acceptance",
+              "known_at": 0,
+              "occurred_at": 0,
+              "part_version": null,
+              "permitted_versions": null,
+              "related_event_id": null,
+              "replacement_part_id": null,
+              "required_inspections": [],
+              "rule_id": null,
+              "scope": {
+                "assembly_ids": [
+                  "ASM-2"
+                ],
+                "batch_ids": [],
+                "configuration_ids": [],
+                "order_ids": [],
+                "part_ids": [],
+                "requirement_ids": []
+              },
+              "source_order_id": null,
+              "valid_until": null,
+              "work_completed_at": 0,
+              "work_task_id": "QC-TOP"
+            }
+          ],
+          "known_delay": 0.0,
+          "provenance": "synthetic outcome oracle",
+          "route_revision_id": null,
+          "task_id": "QC-TOP"
+        }
+      ],
+      "route_revisions": [],
+      "task_result_rules": [],
+      "work_estimates": [
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/plan/cases/1/work_estimates/0",
+            "system": "synthetic-plan-conditions"
+          },
+          "approved_by": "synthetic-planner",
+          "basis_at": 5,
+          "basis_mode": "observed_work",
+          "effective_at": 5,
+          "estimate_id": "future-shorter",
+          "evidence_id": "SYNTHETIC-FUTURE-ESTIMATE",
+          "known_at": 5,
+          "remaining_work": 1,
+          "task_id": "BUILD-TOP"
+        }
+      ]
+    },
+    {
+      "_source": {
+        "kind": "synthetic",
+        "record_id": "/plan/cases/2",
+        "system": "synthetic-plan-conditions"
+      },
+      "case_id": "unchanged",
+      "notice_work_links": [],
+      "notices": [],
+      "outcomes": [
+        {
+          "_source": {
+            "kind": "synthetic",
+            "record_id": "/plan/cases/2/outcomes/0",
+            "system": "synthetic-plan-conditions"
+          },
+          "effective_delay": 0.0,
+          "events": [
+            {
+              "_source": {
+                "kind": "synthetic",
+                "record_id": "/plan/cases/2/outcomes/0/events/0",
+                "system": "synthetic-plan-conditions"
+              },
+              "actor_id": "synthetic-quality",
+              "approved_route": [],
+              "destination_order_id": null,
+              "effective_at": 0,
+              "event_id": "TOP-FINAL",
+              "evidence_id": "SYNTHETIC-EVIDENCE-TOP-FINAL",
+              "evidence_rule_id": "CAP-TOP-FINAL",
+              "inspection_id": null,
+              "kind": "final_acceptance",
+              "known_at": 0,
+              "occurred_at": 0,
+              "part_version": null,
+              "permitted_versions": null,
+              "related_event_id": null,
+              "replacement_part_id": null,
+              "required_inspections": [],
+              "rule_id": null,
+              "scope": {
+                "assembly_ids": [
+                  "ASM-2"
+                ],
+                "batch_ids": [],
+                "configuration_ids": [],
+                "order_ids": [],
+                "part_ids": [],
+                "requirement_ids": []
+              },
+              "source_order_id": null,
+              "valid_until": null,
+              "work_completed_at": 0,
+              "work_task_id": "QC-TOP"
+            }
+          ],
+          "known_delay": 0.0,
+          "provenance": "synthetic outcome oracle",
+          "route_revision_id": null,
+          "task_id": "QC-TOP"
+        }
+      ],
+      "route_revisions": [],
+      "task_result_rules": [],
+      "work_estimates": []
+    }
+  ],
+  "observation_sha256": "5825337f408154c2733a5c104f20ad9b7bf4e656446f9ccf84526e1afb7e9c8d",
+  "schema_version": "quality-recovery-conditional-plan-v1"
+}

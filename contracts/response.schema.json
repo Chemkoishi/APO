@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "request_id",
+    "status",
+    "execution_performed"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "apo-mes-recovery-response-1"
+    },
+    "request_id": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "validated",
+        "current_facts_only",
+        "checked_selected_whole_condition_policy",
+        "no_complete_policy",
+        "input_rejected",
+        "runtime_failed"
+      ]
+    },
+    "execution_performed": {
+      "const": false
+    },
+    "field_acceptance_completed": {
+      "const": false
+    },
+    "recommendations": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "binding": {
+      "type": "object"
+    },
+    "commit_preconditions": {
+      "type": "object"
+    },
+    "current_facts": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "business_review": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "conditional_plan": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "audit": {
+      "type": "object"
+    }
+  }
+}
